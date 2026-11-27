@@ -166,7 +166,6 @@ void TWorld::InitParameters(void)
 
     if (SwitchAdvancedOptions) {
         F_MaxIter = getvalueint("Flood max iterations");
-        F_maxMUSCL = getvalueint("MUSCL max steps");
         F_fluxLimiter = getvalueint("Flooding SWOF flux limiter"); //minmax, vanleer, albeda
         F_scheme = getvalueint("Flooding SWOF Reconstruction");   //HLL HLL2 Rusanov
         F_minWH = getvaluedouble("Minimum WH and V flow");   //HLL HLL2 Rusanov
@@ -185,7 +184,6 @@ void TWorld::InitParameters(void)
     } else {
     //    channelTortuosity = 1.0;  //(0-9)
         F_MaxIter = 200;
-        F_maxMUSCL = 3;
         F_minWH = he_ca;
         F_fluxLimiter = 1; //minmod, vanleer, albeda
         F_scheme = 3;   //Rusanov HLL HLL2 HLL2c
@@ -410,15 +408,16 @@ void TWorld::InitMeteoInput(void)
     RainTotmm = 0;
     Rainpeak = 0;
     RainpeakTime = BeginTime;
+    RainAvgmm = 0;
     RainstartTime = -1;
     rainStarted = false;
     ETStarted = false;
-    RainAvgmm = 0;
+
     SnowAvgmm = 0;
     SnowTot = 0;
     SnowTotmm = 0;
     Snowpeak = 0;
-    SnowpeakTime = 0;
+    SnowpeakTime = BeginTime;
 
     Rain = NewMap(0);
     Rainc = NewMap(0);
@@ -439,16 +438,13 @@ void TWorld::InitMeteoInput(void)
     }
 
     if (SwitchSnowmelt) {
-        Snowcover = NewMap(0);
+        Snowcover = ReadMap(LDD,getvaluename("snowcover"));
         Snowmelt = NewMap(0);
         Snowmeltc = NewMap(0);
         SnowmeltCum = NewMap(0);
-        if (!SwitchSnowmeltSatellite)
-        {
-            SnowmeltZone = ReadMap(LDD,getvaluename("SnowID"));
-            FOR_ROW_COL_MV {
-                Snowcover->Drc = (SnowmeltZone->Drc == 0 ? 0 : 1.0);
-            }
+
+        if (!SwitchSnowmeltSatellite){
+            SnowmeltZone = ReadMap(LDD,getvaluename("SNOWID"));
         }
     }
 

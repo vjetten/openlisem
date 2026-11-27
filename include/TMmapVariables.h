@@ -47,6 +47,9 @@ cTMap
 *IDRainPoints,                   //!< rainfall zone map (clasified map, numers corrspond to raingaug number in rainfall file) [-]
 *RainZone,                   //!< rainfall zone map (clasified map, numers corrspond to raingaug number in rainfall file) [-]
 *ETZone,                     //!< rainfall zone map (clasified map, numers corrspond to raingaug number in rainfall file) [-]
+*SnowZone,                     //!< rainfall zone map (clasified map, numers corrspond to raingaug number in rainfall file) [-]
+*Snow,                       //!< map with rain from tis time intervall [m]
+*Snowc,                       //!< map with rain from tis time intervall [m]
 *Rain,                       //!< map with rain from tis time intervall [m]
 *Rainc,                      //!< map with rain from tis time intervall, spread over the surface (corrected or slope) [m]
 *RainCumInt,                 //!< cumulative rainfall, as spreadoutover slope [m], needed for interception

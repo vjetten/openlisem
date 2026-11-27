@@ -450,6 +450,8 @@ public:
         SwitchEventbased,
         SwitchRainInterval,
         SwitchRainDepth,
+        SwitchSnowDepth,
+        SwitchSnowInterval,
         SwitchIDinterpolation,
         SwitchUseIDmap,
         SwitchDailyET,
@@ -949,10 +951,10 @@ public:
     void GetInputTimeseries();
     void GetUserDischargeData(QString name);
     void GetWHboundaryData(QString name);
-    void GetRainfallStationData(QString name);   // get input timeseries
     void GetSpatialMeteoData(QString name, int type);   // get input timeseries
+    void GetRainfallStationData(QString name);   // get input timeseries
     void GetETStationData(QString name);   // get input timeseries
-    void GetSnowmeltData(QString name);   // get input timeseries
+    void GetSnowmeltStationData(QString name);   // get input timeseries
     double getTimefromString(QString sss);
     double getmaxRainfall();
     void IDInterpolation();
@@ -960,7 +962,7 @@ public:
     void GetRainfallMapfromSat(double currenttime);
     void GetETSatMap(double currenttime);
     void GetETMapfromStations(double currenttime);
-    void GetSnowmeltMap(void);
+    void GetSnowmeltMapfromStations(double currenttime);
     // user defined water height at boundary
     void GetWHboundaryMap(double currenttime);
     // user defined input discharge, e.g. dam spill
@@ -1083,7 +1085,7 @@ public:
 
     // => 2D flow according to FULLSWOF2D
     double Flood_DTMIN;
-    int F_scheme, F_fluxLimiter, F_MaxIter, F_maxMUSCL;
+    int F_scheme, F_fluxLimiter, F_MaxIter;
     double F_minWH;
     double F_pitValue;
     bool startFlood;

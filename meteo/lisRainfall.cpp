@@ -369,7 +369,6 @@ void TWorld::GetRainfallStationData(QString name)
         {
             bool ok = false;
             rl.intensity << toDOUBLE(SL[i],&ok);
-
             if (!ok) {
                 ErrorString = QString("Rainfall at time %1 has unreadable value: %2.").arg(SL[0]).arg(SL[i]);
                 throw 1;
@@ -407,8 +406,7 @@ void TWorld::GetRainfallMapfromStations(double currenttime)
     double tt = _dt/3600000.0 * PBiasCorrection; // intensity from mm/h to m/interval
 
     bool samerain = false;
-    int next = 0;
-    if (SwitchRainInterval) next = 1;
+    int next = SwitchRainInterval ? 1.0 : 0.0;
     // from time t to t+1 the rain is the rain of t
 
     // if time is outside records then use map with zeros

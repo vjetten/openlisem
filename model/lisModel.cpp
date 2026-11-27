@@ -293,13 +293,23 @@ void TWorld::DoModel()
             }
         }
 
-        SwitchSnowmelt = false;
-        // if (SwitchSnowmelt)
-
-        // }
-
-        if (SwitchDischargeUser)
+        //SwitchSnowmelt = false;
+        if (SwitchSnowmelt)
         {
+            SnowmeltSeries.clear();
+            SnowmeltSeriesMaps.clear();
+            snowmelttime.clear();
+
+            DEBUG("Get Snowmelt Data");
+            if (SwitchSnowmeltSatellite) {
+                GetSpatialMeteoData(snowmeltSatFileName, 1); // snow form images is not tested!
+            } else {
+                GetSnowmeltStationData(snowmeltFileName);
+            }
+
+        }
+
+        if (SwitchDischargeUser) {
             DischargeSeries.clear();
             dischargetime.clear();
 

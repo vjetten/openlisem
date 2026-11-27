@@ -124,7 +124,7 @@ void TWorld::SplashDetachment()
 
             if (SwitchSnowmelt)
                 DETSplash_ = (1-Snowcover->Drc)*DETSplash_;
-            // no splash on snow deck
+            // no splash on snow deck, but can be on free soilsurface
 
             if(SwitchKinematic2D == K2D_METHOD_DYN) {
                 SSFlood->Drc += DETSplash_;

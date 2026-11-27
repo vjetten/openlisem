@@ -563,10 +563,9 @@ void TWorld::SedimentDetachmentSS(double dt, cTMap *h, cTMap *w, cTMap *v,
                     if (SwitchHouses)
                         detachment = (1-HouseCover->Drc) * detachment;
                     // no flow det where houses
-                    if (SwitchSnowmelt)
-                        detachment = (1-Snowcover->Drc) * detachment;
-                    // TODO: CHECK THIS no flow detachment on snow
-                    //is there erosion and sedimentation under the snowdeck?
+                    //if (SwitchSnowmelt)
+                    //    detachment = (1-Snowcover->Drc) * detachment;
+                    // NOTE: snowmelt can cause flow erosion, so do not do this
 
                     if(SS + detachment > MAXCONC * sswatervol)
                         detachment = qMax(0.0, MAXCONC * sswatervol - SS);
@@ -665,10 +664,9 @@ void TWorld::SedimentSSContinuous(double dt, cTMap *h, cTMap *w, cTMap *v,
                 if (SwitchHouses)
                     detachment = (1-HouseCover->Drc) * detachment;
                 // no flow det where houses
-                if (SwitchSnowmelt)
-                    detachment = (1-Snowcover->Drc) * detachment;
-                // TODO: CHECK THIS no flow detachment on snow
-                //is there erosion and sedimentation under the snowdeck?
+                //if (SwitchSnowmelt)
+                //    detachment = (1-Snowcover->Drc) * detachment;
+                //is there erosion and sedimentation under the snowdeck? ==> YES
 
                 //if(SS + detachment > MAXCONC * sswatervol)
                 //    detachment = qMax(0.0, MAXCONC * sswatervol - SS);
@@ -855,15 +853,14 @@ void TWorld::SedimentDetachmentBL(double dt, cTMap * h, cTMap *w, cTMap * V)
 
                     if (SwitchHouses)
                         detachment = (1-HouseCover->Drc)*detachment;
+                    // no flow detachment on building parts
 
                     detachment *= qMin(1.0, qMax(0.0, 1.0 - (RoadWidthHSDX->Drc/_dx)));
                     // no flow detachment on hard surfaces, map is 0 is not selected
 
-                    // no flow det from house roofs
-                    if (SwitchSnowmelt)
-                        detachment = (1-Snowcover->Drc) * detachment;
-                    /* TODO: CHECK THIS no flow detachment on snow */
-                    //is there erosion and sedimentation under the snowdeck?
+                    //if (SwitchSnowmelt)
+                    //   detachment = (1-Snowcover->Drc) * detachment;
+                    //is there erosion and sedimentation under the snowdeck? ==> YES
 
                     detachment = qMax(0.0,detachment);
 
