@@ -242,8 +242,13 @@ void TWorld::ParseRunfileData(void)
        // if (p1.compare("ET start day")==0)             ETstartday = p.valc;
         if (p1.compare("long timestep")==0)            longdt = valc;
         if (p1.compare("Rainfall ID interpolation")==0)SwitchIDinterpolation = iii == 1;
+
         if (p1.compare("Include ET")==0)               SwitchIncludeET = iii == 1;
         if (p1.compare("Use ET maps")==0)              SwitchETSatellite = iii == 1;
+
+        if (p1.compare("Include Snowmelt")==0)               SwitchIncludeET = iii == 1;
+        if (p1.compare("Use snowmelt maps")==0)              SwitchETSatellite = iii == 1;
+        if (p1.compare("Snowmelt depth")==0)           SwitchRainDepth = iii == 1;
 
         // interception
         if (p1.compare("Include Interception")==0)              SwitchInterception = iii == 1;
@@ -524,18 +529,17 @@ void TWorld::ParseRunfileData(void)
                 if (p1.compare("ET Map Directory")==0) ETSatFileDir = CheckDir(p);
                 if (p1.compare("ET maplist name")==0) ETSatFileName = p;//rainFileDir +p;
             }
-
         }
 
-        // if (SwitchSnowmelt)
-        // {
-        //     if (p1.compare("Snowmelt Directory")==0) snowmeltFileDir = CheckDir(p);
-        //     if (p1.compare("Snowmelt file")==0) snowmeltFileName = p;
-        //     if (SwitchSnowmeltSatellite) {
-        //         if (p1.compare("Snowmelt Map Directory")==0) snowmeltSatFileDir = CheckDir(p);
-        //         if (p1.compare("Snowmelt maplist name")==0) snowmeltSatFileName = p;//rainFileDir +p;
-        //     }
-        // }
+        if (SwitchSnowmelt)
+        {
+            if (p1.compare("Snowmelt Directory")==0) snowmeltFileDir = CheckDir(p);
+            if (p1.compare("Snowmelt file")==0) snowmeltFileName = p;
+            if (SwitchSnowmeltSatellite) {
+                if (p1.compare("Snowmelt Map Directory")==0) snowmeltSatFileDir = CheckDir(p);
+                if (p1.compare("Snowmelt maplist name")==0) snowmeltSatFileName = p;//rainFileDir +p;
+            }
+        }
 
         if (SwitchDischargeUser)
         {

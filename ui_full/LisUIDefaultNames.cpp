@@ -346,14 +346,16 @@ void lisemqt::defaultRunFile()
     namelist[i++].name = QString("Water level inflow file");
     namelist[i++].name = QString("Water level inflow directory");
 
-//    namelist[i].value = QString("0");
-//    namelist[i++].name = QString("Include Snowmelt");
-//    namelist[i++].name = QString("Snowmelt file");
-//    namelist[i++].name = QString("Snowmelt Directory");
-//    namelist[i].value = QString("0");
-//    namelist[i++].name = QString("Use Snowmelt maps");
-//    namelist[i++].name = QString("Snowmelt maplist name");
-//    namelist[i++].name = QString("Snowmelt Map Directory");
+    namelist[i].value = QString("0");
+    namelist[i++].name = QString("Include Snowmelt");
+    namelist[i++].name = QString("Snowmelt file");
+    namelist[i++].name = QString("Snowmelt Directory");
+    namelist[i].value = QString("0");
+    namelist[i++].name = QString("Use Snowmelt maps");
+    namelist[i++].name = QString("Snowmelt maplist name");
+    namelist[i++].name = QString("Snowmelt Map Directory");
+    namelist[i].value = QString("0");
+    namelist[i++].name = QString("Snowmelt depth");
 
     //### INTERCEPTION
     namelist[i++].name = QString("");
