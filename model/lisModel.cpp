@@ -268,9 +268,9 @@ void TWorld::DoModel()
 
         if (SwitchRainfall)
         {
-            RainfallSeries.clear();
-            RainfallSeriesMaps.clear();
-            raintime.clear();
+            // RainfallSeries.clear();
+            // RainfallSeriesMaps.clear();
+            // raintime.clear();
             DEBUG("Get Rainfall Data");
             if (SwitchRainfallSatellite) {
                 GetSpatialMeteoData(rainSatFileName, 0);
@@ -281,9 +281,9 @@ void TWorld::DoModel()
 
         if (SwitchIncludeET)
         {
-            ETSeries.clear();
-            ETSeriesMaps.clear();
-            ETtime.clear();
+            // ETSeries.clear();
+            // ETSeriesMaps.clear();
+            // ETtime.clear();
 
             DEBUG("Get EvapoTranspiaration Data");
             if (SwitchETSatellite) {
@@ -296,9 +296,9 @@ void TWorld::DoModel()
         //SwitchSnowmelt = false;
         if (SwitchSnowmelt)
         {
-            SnowmeltSeries.clear();
-            SnowmeltSeriesMaps.clear();
-            snowmelttime.clear();
+            // SnowmeltSeries.clear();
+            // SnowmeltSeriesMaps.clear();
+            // snowmelttime.clear();
 
             DEBUG("Get Snowmelt Data");
             if (SwitchSnowmeltSatellite) {

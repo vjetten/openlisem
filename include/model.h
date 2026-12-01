@@ -951,7 +951,10 @@ public:
     void GetInputTimeseries();
     void GetUserDischargeData(QString name);
     void GetWHboundaryData(QString name);
-    void GetSpatialMeteoData(QString name, int type);   // get input timeseries
+
+    void GetSpatialMeteoData(QString name, int typ);   // get input timeseries
+    void GetStationMeteoData(QString name, int typ);
+
     void GetRainfallStationData(QString name);   // get input timeseries
     void GetETStationData(QString name);   // get input timeseries
     void GetSnowmeltStationData(QString name);   // get input timeseries

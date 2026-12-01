@@ -29,33 +29,26 @@
 #include "operation.h"
 
 // read the text file with list of maps, check the filenames and add to a record with time in minutes
-void TWorld::GetSpatialMeteoData(QString name, int type)
+void TWorld::GetSpatialMeteoData(QString name, int typ)
 {
     METEO_LIST rl;
     QString S;
     QStringList rainRecs;
     int nrSeries = 0;
+    QString errorS = "Rainfall";
+    if (typ == 1) errorS = "Evapotranspiration";
+    if (typ == 2) errorS = "Snowmelt";
 
     QFile fff(name);
     QFileInfo fi(name);
     if (!fi.exists()) {
-        if (type == 0)
-            ErrorString = "Rainfall file not found: " + name;
-        if (type == 1)
-            ErrorString = "ET file not found: " + name;
-        if (type == 2)
-            ErrorString = "Snowmelt file not found: " + name;
+        ErrorString = errorS + " file not found: " + name;
         throw 1;
     }
 
     // read all lines in the text file
     if (!fff.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        if (type == 0)
-            ErrorString = "Rainfall file cannot be opened: " + name;
-        if (type == 1)
-            ErrorString = "ET file cannot be opened: " + name;
-        if (type == 2)
-            ErrorString = "Snowmelt file cannot be opened: " + name;
+        ErrorString = errorS + " file cannot be opened: " + name;
         throw 1;
     };
     while (!fff.atEnd())
@@ -72,7 +65,7 @@ void TWorld::GetSpatialMeteoData(QString name, int type)
     bool ok;
     int skip = rainRecs[1].toInt(&ok, 10) + 2; // +2 is for the titel and the number itself
     if (!ok) {
-        ErrorString = "2nd line in the rainfall file"+name+"must be the number of columns";
+        ErrorString = "2nd line in the " + errorS + "file " +name+ " must be the number of columns";
         throw 1;
     }
 
@@ -82,27 +75,22 @@ void TWorld::GetSpatialMeteoData(QString name, int type)
 
     if (nrSeries <= 1)
     {
-        if (type == 0)
-            ErrorString = "Rainfall records <= 1, must at least have 2 rows: a begin and end time.";
-        if (type == 1)
-            ErrorString = "ET records <= 1, must at least have 2 rows: a begin and end time.";
-        if (type == 2)
-            ErrorString = "Snowmelt records <= 1, must at least have with 2 rows: a begin and end time.";
+        ErrorString = errorS + " records <= 1, must at least have 2 rows: a begin and end time.";
         throw 1;
     }
 
     // initalize
 
     QString dirname;
-    if (type == 0) {
+    if (typ == 0) {
         RainfallSeriesMaps.clear();
         dirname = rainSatFileDir;
     }
-    if (type == 1) {
+    if (typ == 1) {
         ETSeriesMaps.clear();
         dirname = ETSatFileDir;
     }
-    if (type == 2) {
+    if (typ == 2) {
         SnowmeltSeriesMaps.clear();
         dirname = snowmeltFileDir;
     }
@@ -133,36 +121,26 @@ void TWorld::GetSpatialMeteoData(QString name, int type)
         }
 
         if (!fi.exists()) {
-            if (type == 0)
-                ErrorString = QString("Rainfall map %1 at time %2 not found. Rainfall maps must be in the rainfall directory.").arg(SL[1]).arg(SL[0]);
-            if (type == 1)
-                ErrorString = QString("ET map %1 at time %2 not found. Rainfall maps must be in the rainfall directory.").arg(SL[1]).arg(SL[0]);
-            if (type == 2)
-                ErrorString = QString("Snowmelt map %1 at time %2 not found. Rainfall maps must be in the rainfall directory.").arg(SL[1]).arg(SL[0]);
+            ErrorString = QString(errorS + " map %1 at time %2 not found. Rainfall maps must be in the rainfall directory.").arg(SL[1]).arg(SL[0]);
             throw 1;
         }
         rl.name = fi.absoluteFilePath();
 
         if (rl.time <= lasttime) {
-            if (type == 0)
-                ErrorString = QString("Rainfall time (t) %1 is <= time (t-1) %2. Time must increase.").arg(rl.time).arg(RainfallSeriesMaps.last().time);
-            if (type == 1)
-                ErrorString = QString("ET time (t) %1 is <= time (t-1) %2. Time must increase.").arg(rl.time).arg(RainfallSeriesMaps.last().time);
-            if (type == 2)
-                ErrorString = QString("Snow melt time (t) %1 is <= time (t-1) %2. Time must increase.").arg(rl.time).arg(SnowmeltSeriesMaps.last().time);
+            ErrorString = QString(errorS + " time (t) %1 is <= time (t-1) %2. Time must increase.").arg(rl.time).arg(RainfallSeriesMaps.last().time);
             throw 1;
         }
 
         // add the record to the list
-        if (type == 0) {
+        if (typ == 0) {
             RainfallSeriesMaps << rl;
             raintime << rl.time;
         }
-        if (type == 1) {
+        if (typ == 1) {
             ETSeriesMaps << rl;
             ETtime << rl.time;
         }
-        if (type == 2) {
+        if (typ == 2) {
             SnowmeltSeriesMaps << rl;
             snowmelttime << rl.time;
         }
@@ -171,11 +149,11 @@ void TWorld::GetSpatialMeteoData(QString name, int type)
 
     }
 
-    if (type == 0)
+    if (typ == 0)
         nrRainfallseries = nrSeries;
-    if (type == 1)
+    if (typ == 1)
         nrETseries = nrSeries;
-    if (type == 2)
+    if (typ == 2)
         nrSnowmeltseries = nrSeries;
 
   //  for(int i = 0; i < nrSeries; i++)

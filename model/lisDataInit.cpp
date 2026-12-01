@@ -1990,8 +1990,9 @@ void TWorld::IntializeData(void)
 //TODO: add calibration factors here to set to 1.0
 void TWorld::IntializeOptions(void)
 {
-    nrRainfallseries = 0;
-    nrSnowmeltseries = 0;
+    // nrRainfallseries = 0;
+    // nrSnowmeltseries = 0;
+    // nrETseries = 0;
 
     //dirs and names
     resultDir.clear();
