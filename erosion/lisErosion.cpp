@@ -184,7 +184,7 @@ void TWorld::cell_FlowDetachment()
                 // no flow det from house roofs
 
                 if (SwitchSnowmelt)
-                    detachment = (1-Snowcover->Drc) * detachment;
+                    detachment = (1-SnowCover->Drc) * detachment;
 
                 detachment *= qBound(0.0,1.0 - (RoadWidthHSDX->Drc/_dx),1.0);
                 // no flow detachment on hard surfaces, map is 0 is not selected
@@ -299,7 +299,7 @@ void TWorld::cell_FlowDetachmentContinuous()
                 // no flow det from house roofs
 
                 if (SwitchSnowmelt)
-                    detachment = (1-Snowcover->Drc) * detachment;
+                    detachment = (1-SnowCover->Drc) * detachment;
 
                 detachment *= qBound(0.0,1.0 - (RoadWidthHSDX->Drc/_dx),1.0);
                 // no flow detachment on hard surfaces, map is 0 is not selected

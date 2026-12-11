@@ -587,9 +587,9 @@ void TWorld::HydrologyProcesses()
 
         // floododmain is used if kinwave + overflow to separate WH runoiff from 2D hmx flood
         if (FloodDomain->Drc > 0) {
-            hmx->Drc += RainNet->Drc;// + Snowmeltc->Drc; // only used in kin wave plus flood from channel, hmx is flood water
+            hmx->Drc += RainNet->Drc + Snowmelt->Drc; // only used in kin wave plus flood from channel, hmx is flood water
         } else {
-            WH->Drc += RainNet->Drc;// + Snowmeltc->Drc;  // used in 2D flow and kin wave
+            WH->Drc += RainNet->Drc + Snowmelt->Drc;  // used in 2D flow and kin wave
         }
         hmxWH->Drc = hmx->Drc+WH->Drc;
 

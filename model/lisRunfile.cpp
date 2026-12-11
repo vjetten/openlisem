@@ -248,7 +248,7 @@ void TWorld::ParseRunfileData(void)
 
         if (p1.compare("Include Snowmelt")==0)               SwitchIncludeET = iii == 1;
         if (p1.compare("Use snowmelt maps")==0)              SwitchETSatellite = iii == 1;
-        if (p1.compare("Snowmelt depth")==0)           SwitchRainDepth = iii == 1;
+        if (p1.compare("Snowmelt depth")==0)           SwitchSnowDepth = iii == 1;
 
         // interception
         if (p1.compare("Include Interception")==0)              SwitchInterception = iii == 1;

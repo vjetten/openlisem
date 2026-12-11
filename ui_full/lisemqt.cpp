@@ -958,6 +958,7 @@ void lisemqt::resetTabRainfall()
     E_biasCorrectionET->setValue(1.0);
     E_rainfallETA_threshold->setValue(2.0);
 
+    E_SnowManning->setValue(0.5);
 }
 //--------------------------------------------------------------------
 void lisemqt::resetTabOptions()

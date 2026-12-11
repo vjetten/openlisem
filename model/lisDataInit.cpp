@@ -40,9 +40,8 @@ void TWorld::GetInputData(void)
     InitStandardInput();
     //## Basic data start of map list etc.
 
-
     InitMeteoInput();
-
+    //## rainfall, ET, snowmelt
 
     InitLULCInput();
     //## surface related variables
@@ -425,6 +424,8 @@ void TWorld::InitMeteoInput(void)
     RainCumCrust = NewMap(0);
     RainCumFlat = NewMap(0);
     RainNet = NewMap(0);
+    // initialize snowmelt to zero, so we do not have to do switchsnownmelt all the time
+    Snowmelt = NewMap(0);
 
     if (SwitchIncludeET) {
         ETa = NewMap(0);
@@ -438,14 +439,15 @@ void TWorld::InitMeteoInput(void)
     }
 
     if (SwitchSnowmelt) {
-        Snowcover = ReadMap(LDD,getvaluename("snowcover"));
-        Snowmelt = NewMap(0);
-        Snowmeltc = NewMap(0);
+        SnowCover = ReadMap(LDD,getvaluename("snowcover"));
+      //  Snowmeltc = NewMap(0); // we assume snow melt is already on the surface so no need to correct for releif
         SnowmeltCum = NewMap(0);
-
         if (!SwitchSnowmeltSatellite){
             SnowmeltZone = ReadMap(LDD,getvaluename("SNOWID"));
         }
+    } else {
+        SnowCover = NewMap(0);
+        SnowN = NewMap(0);
     }
 
 }
@@ -459,10 +461,17 @@ void TWorld::InitLULCInput(void)
 
     N = ReadMap(LDD,getvaluename("manning"));
     checkMap(*LDD, *N, SMALLER, 1e-6, "Manning's N must be > 0.000001");
+    // add snow cover resistance effect
+    if (SwitchSnowmelt) {
+        double snowN = getvaluedouble("Snow added manning");
+        FOR_ROW_COL_MV_L {
+            N->Drc = N->Drc + snowN*SnowCover->Drc;
+        }}
+    }
     calcValue(*N, nCalibration, MUL);
 
     Norg = NewMap(0);
-    copy(*Norg, *N); //ed in sed trap... if trap is full go back to original N
+    copy(*Norg, *N); //used in sed trap... if trap is full go back to original N
 
     RR = ReadMap(LDD,getvaluename("RR"));
     checkMap(*LDD, *RR, SMALLER, 0.0, "Random roughness RR must be >= 0");

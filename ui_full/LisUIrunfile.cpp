@@ -169,9 +169,11 @@ void lisemqt::ParseInputData()
         if (p1.compare("ET latitude")==0)                   E_latitude->setText(p);
      //   if (p1.compare("ET start day")==0)                  E_dayoftheYear->setValue(iii);
         if (p1.compare("long timestep")==0)                 E_longtimestep->setText(p);
-        if (p1.compare("ET Bias Correction")==0)            E_biasCorrectionET->setValue(valc);
+       // if (p1.compare("ET Bias Correction")==0)            E_biasCorrectionET->setValue(valc);
         if (p1.compare("Rainfall ET threshold")==0)         E_rainfallETA_threshold->setValue(valc);
-        //if (p1.compare("Include Snowmelt")==0)            checkSnowmelt->setChecked(check);
+
+        if (p1.compare("Include Snowmelt")==0)           checkSnowmelt->setChecked(check);
+        if (p1.compare("Snow added Manning")==0)         E_SnowManning->setValue(valc);
 
        // INTERCEPTION
         if (p1.compare("Include Interception")==0)     checkInterception->setChecked(check);
@@ -930,13 +932,14 @@ void lisemqt::updateModelData()
         if (p1.compare("Use ET maps")==0)                    namelist[j].value.setNum((int)radioETSatfile->isChecked());
         if (p1.compare("ET maplist name") ==0)               namelist[j].value = ETSatFileName;
         if (p1.compare("ET Map Directory") ==0)              namelist[j].value = ETSatFileDir;
-        if (p1.compare("ET Bias Correction")==0)             namelist[j].value = E_biasCorrectionET->text();
+     //   if (p1.compare("ET Bias Correction")==0)             namelist[j].value = E_biasCorrectionET->text();
         if (p1.compare("ET latitude")==0)                    namelist[j].value = E_latitude->text();
       //  if (p1.compare("ET start day")==0)                   namelist[j].value = E_dayoftheYear->text();
-        if (p1.compare("long timestep")==0)                    namelist[j].value = E_longtimestep->text();
+        if (p1.compare("long timestep")==0)                  namelist[j].value = E_longtimestep->text();
         if (p1.compare("Rainfall ET threshold")==0)          namelist[j].value = E_rainfallETA_threshold->text();
 
-        //if (p1.compare("Include Snowmelt")==0)               namelist[j].value.setNum((int)checkSnowmelt->isChecked());
+        if (p1.compare("Include Snowmelt")==0)               namelist[j].value.setNum((int)checkSnowmelt->isChecked());
+        if (p1.compare("Snow added Manning")==0)             namelist[j].value = E_SnowManning->text();
 
         // interception
         if (p1.compare("Include Interception")==0)           namelist[j].value.setNum((int)checkInterception->isChecked());;

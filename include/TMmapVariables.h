@@ -75,11 +75,11 @@ cTMap
 *ETpCum,
 
 *SnowmeltZone,               //!< snowmelt zone map, values corrspond to snowmelt gauge numbers [-]
-*Snowcover,                  //!< snowmelt cover map, value 1.0 if there is snowcover, 0 without [-]
+*SnowCover,                  //!< snowmelt cover map, value 1.0 if there is snowcover, 0 without [-]
 *Snowmelt,                   //!< snowmelt depth in water equivalent [m]
-*Snowmeltc,                  //!< snowmelt depth in water equivalent, corrected for DEM gradient [m]
+//*Snowmeltc,                  //!< snowmelt depth in water equivalent, corrected for DEM gradient [m]
 *SnowmeltCum,                //!< cumulative showmelt depth [m]
-
+*SnowN,                      //!< added mannings for flow through snow [-]
 *WH,                         //!< water height on the surface [m]
 //*WHold,                      //!< water height on the surface before infiltration [m]
 //*WHnew,                      //!< water height on the surface before infiltration [m]

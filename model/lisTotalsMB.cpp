@@ -47,8 +47,7 @@ void TWorld::TotalsHydro(void)
     /***** WATER *****/
 
     //=== precipitation ===//
-    if (SwitchRainfall)
-    {
+    if (SwitchRainfall) {
         double ptot = MapTotal(*Rain);
         RainAvgmm = ptot*1000.0/nrCells;
         RainTotmm += RainAvgmm;
@@ -63,8 +62,7 @@ void TWorld::TotalsHydro(void)
             RainpeakTime = time;
     }
 
-    if (SwitchSnowmelt)
-    {
+    if (SwitchSnowmelt) {
         SnowAvgmm = MapTotal(*Snowmelt)*1000.0/nrCells;
 
         SnowTotmm += SnowAvgmm;

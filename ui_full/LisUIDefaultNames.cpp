@@ -42,7 +42,7 @@ void lisemqt::DefaultMapnames()
     DEFmaps.append("2;Rainfall Gauges;IDgauge.map;Only for inv.dist. interpolation. Cells with Raingauge ID numbers, corresponding to columns (1,2,...) in rainfall file;IDGauges");
     DEFmaps.append("2;ET ID;ETID.map;ET zone ID numbers, correspond to columns (1,2,...) in EvapoTranspiration file;ETID");
     DEFmaps.append("2;Snowmelt ID;ETID.map;Snowmelt zone ID numbers, correspond to columns (1,2,...) in Snowmelt file;SNOWID");
-    DEFmaps.append("2;Snow cover;snowcover.map;fraction of surface covered by snow (0-1);SNOWID");
+    DEFmaps.append("2;Snow cover;snowcover.map;fraction of surface covered by snow (0-1);snowcover");
    // DEFmaps.append("2;Snowmelt ID;snowid.map;Snowmelt zone ID number for snowmelt file starting with 1 (0 is non-snow area);SnowID");
 
     DEFmaps.append("0;Catchment");
@@ -356,6 +356,9 @@ void lisemqt::defaultRunFile()
     namelist[i++].name = QString("Snowmelt Map Directory");
     namelist[i].value = QString("0");
     namelist[i++].name = QString("Snowmelt depth");
+    namelist[i].value = QString("0.5");
+    namelist[i++].name = QString("Snow added Manning");
+
 
     //### INTERCEPTION
     namelist[i++].name = QString("");

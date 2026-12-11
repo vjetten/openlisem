@@ -456,7 +456,7 @@ void TWorld::SedimentDetachmentSS(double dt, cTMap *h, cTMap *w, cTMap *v,
 
         double deposition = 0;
         double detachment = 0;
-//tmshow->Drc = hf > HMIN?(SSVs_->Drc*dt)/hf:0.0;
+
         if(h->Drc < HMIN) {
             if(DO_SEDDEP == 1) {
                 //set all to zero when the water height is zero
@@ -564,7 +564,7 @@ void TWorld::SedimentDetachmentSS(double dt, cTMap *h, cTMap *w, cTMap *v,
                         detachment = (1-HouseCover->Drc) * detachment;
                     // no flow det where houses
                     //if (SwitchSnowmelt)
-                    //    detachment = (1-Snowcover->Drc) * detachment;
+                    //    detachment = (1-SnowCover->Drc) * detachment;
                     // NOTE: snowmelt can cause flow erosion, so do not do this
 
                     if(SS + detachment > MAXCONC * sswatervol)
@@ -665,7 +665,7 @@ void TWorld::SedimentSSContinuous(double dt, cTMap *h, cTMap *w, cTMap *v,
                     detachment = (1-HouseCover->Drc) * detachment;
                 // no flow det where houses
                 //if (SwitchSnowmelt)
-                //    detachment = (1-Snowcover->Drc) * detachment;
+                //    detachment = (1-SnowCover->Drc) * detachment;
                 //is there erosion and sedimentation under the snowdeck? ==> YES
 
                 //if(SS + detachment > MAXCONC * sswatervol)
@@ -859,7 +859,7 @@ void TWorld::SedimentDetachmentBL(double dt, cTMap * h, cTMap *w, cTMap * V)
                     // no flow detachment on hard surfaces, map is 0 is not selected
 
                     //if (SwitchSnowmelt)
-                    //   detachment = (1-Snowcover->Drc) * detachment;
+                    //   detachment = (1-SnowCover->Drc) * detachment;
                     //is there erosion and sedimentation under the snowdeck? ==> YES
 
                     detachment = qMax(0.0,detachment);

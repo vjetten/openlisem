@@ -186,8 +186,11 @@ void TWorld::ChannelRainandInfil(void)
     // add rainfall to channel, assume no interception
     #pragma omp parallel for num_threads(userCores)
     FOR_ROW_COL_MV_CHL {
-        if (!crch_[i_].culvert)
+        if (!crch_[i_].culvert) {
             ChannelWaterVol->Drc += Rainc->Drc*ChannelWidth->Drc*ChannelDX->Drc;
+            if (SwitchSnowmelt)
+                ChannelWaterVol->Drc += Snowmelt->Drc*ChannelWidth->Drc*ChannelDX->Drc;
+        }
         // goes for all channel shapes
 
        // ChannelWaterVol->Drc += ChannelQSide->Drc;

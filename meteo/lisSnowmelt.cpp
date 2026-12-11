@@ -224,52 +224,25 @@ void TWorld::GetSnowmeltMapfromStations(double currenttime)
         // next is used to get the end or the beginning of a timeinterval
 
         if (currentrow+next <= snowmelttime.size()) {
-            /*
-            if (SwitchIDinterpolation) {
-                bool found = false;
-                for (int j = 0; j < IDIpointsRC.size(); j++) {
-                    // select the right station nr
-                    for (int k = 0; k < IDIpointsRC.size(); k++) {
-                    //    qDebug() << j << k << IDIpointsRC.at(j).nr << RainfallSeries[currentrow].stationnr.at(k);
-                        if (IDIpointsRC.at(j).nr == SnowmeltSeries[currentrow + next].stationnr.at(k)) {
-                            IDI_POINT p;
-                            p.r = IDIpointsRC.at(j).c;
-                            p.c = IDIpointsRC.at(j).r;
-                            p.nr = IDIpointsRC.at(j).nr;
-                            p.V = SnowmeltSeries[currentrow].intensity[k]*tt;
-                            IDIpointsRC.replace(j,p);
-                            found = true;
-                        }
-                    }
+             // make a map with new value for each rainfall zone
+            #pragma omp parallel for num_threads(userCores)
+            FOR_ROW_COL_MV_L {
+                double value = -1;
+                for (int k = 0; k < stationID.size(); k++) {
+                    if (static_cast <int>(SnowmeltZone->Drc) == SnowmeltSeries[currentrow].stationnr.at(k))
+                        value = SnowmeltSeries[currentrow + next].intensity[k]*tt;
                 }
-                if (!found) {
-                    ErrorString = "IDI value not found";
-                    throw 1;
+                if (value == -1) {
+                    ErrorString = QString("Snowmelt ID found in map that does not exist in snowmelt file %1.").arg(RainZone->Drc);
+                    DEBUG(ErrorString);
+                    continue;
+                    //throw 1;
                 }
-
-                IDInterpolation();
-            } else {
-                */
-                // make a map with new value for each rainfall zone
-                #pragma omp parallel for num_threads(userCores)
-                FOR_ROW_COL_MV_L {
-                    double value = -1;
-                    for (int k = 0; k < stationID.size(); k++) {
-                        if (static_cast <int>(SnowmeltZone->Drc) == SnowmeltSeries[currentrow].stationnr.at(k))
-                            value = SnowmeltSeries[currentrow + next].intensity[k]*tt;
-                    }
-                    if (value == -1) {
-                        ErrorString = QString("Snowmelt ID found in map that does not exist in snowmelt file %1.").arg(RainZone->Drc);
-                        DEBUG(ErrorString);
-                        continue;
-                        //throw 1;
-                    }
-                    Snowmelt->Drc = value; //rain in m per timestep
-                    if (Snowmelt->Drc > 0)
-                        rainStarted = true;
-                }}
-            //}
-        } else {
+                Snowmelt->Drc = value * SnowCover->Drc; //snowmelt in m per timestep, multiplied by snow cover (0-1)
+                if (Snowmelt->Drc > 0)
+                    rainStarted = true;
+            }}
+    } else {
             Fill(*Snowmelt, 0.0);
         }
     } // !same
