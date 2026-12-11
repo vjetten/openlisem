@@ -235,30 +235,8 @@ void lisemqt::on_toolButton_help(int page)
 
     view->show();
 }
-//--------------------------------------------------------------------
 
-void lisemqt::on_check2DDiagonalFlow_toggled(bool checked)
-{
-    E_pitValue->setEnabled(checked);
-    label_135->setEnabled(checked);
-}
 //--------------------------------------------------------------------
-
-//void lisemqt::on_checkDiffusion_toggled(bool checked)
-//{
-//    E_SigmaDiffusion->setEnabled(checked);
-//    label_101->setEnabled(checked);
-//    label_139->setEnabled(checked);
-//}
-//--------------------------------------------------------------------
-
-// void lisemqt::on_checkHouses_toggled(bool checked)
-// {
-//     checkRaindrum->setEnabled(checked);
-//     label_78->setEnabled(checked);
-// }
-//--------------------------------------------------------------------
-
 // select a file or directory
 // doFile = 0: select a directory;
 // dofile = 1 select a file and return file name only;
@@ -302,136 +280,7 @@ QString lisemqt::getFileorDir(QString inputdir,QString title, QStringList filter
     return dirout;
 }
 //--------------------------------------------------------------------
-void lisemqt::on_toolButton_rainsatName_clicked()
-{
-    if (!QFileInfo(RainSatFileDir).exists() || RainSatFileDir.isEmpty())
-        RainSatFileDir = RainFileDir;
-    if (!QFileInfo(RainSatFileDir).exists() || RainSatFileDir.isEmpty())
-        RainSatFileDir = currentDir;
-
-    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
-    QString sss = getFileorDir(RainSatFileDir,"Select rainfall map list table", filters, 2);
-
-    RainSatFileDir = QFileInfo(sss).absolutePath()+"/";
-    RainSatFileName = QFileInfo(sss).fileName(); //baseName();
-
-    E_RainsatName->setText(RainSatFileDir + RainSatFileName);
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_ETsatName_clicked()
-{
-  //  ETSatFileDir = ETFileDir;
-
-    if (!QFileInfo(ETSatFileDir).exists() || ETSatFileDir.isEmpty())
-        ETSatFileDir = RainSatFileDir;
-    if (!QFileInfo(ETSatFileDir).exists() || ETSatFileDir.isEmpty())
-        ETSatFileDir = currentDir;
-    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
-
-    QString sss = getFileorDir(ETSatFileDir,"Select ET map list table", filters, 2);
-
-    ETSatFileDir = QFileInfo(sss).absolutePath()+"/";
-    ETSatFileName = QFileInfo(sss).fileName(); //baseName();
-
-    E_ETsatName->setText(ETSatFileDir + ETSatFileName);
-}
-
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_RainfallName_clicked()
-{
-    if (!QFileInfo(RainFileDir).exists() || RainFileDir.isEmpty())
-        RainFileDir = currentDir;
-
-    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
-    QString sss = getFileorDir(RainFileDir,"Select rainfall station table", filters, 2);
-
-    RainFileDir = QFileInfo(sss).absolutePath()+"/";
-    RainFileName = QFileInfo(sss).fileName();
-
-    E_RainfallName->setText(RainFileDir + RainFileName);
-
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_ETName_clicked()
-{
-    if (!QFileInfo(ETFileDir).exists() || ETFileDir.isEmpty())
-        ETFileDir = currentDir;
-
-    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
-
-    QString sss = getFileorDir(ETFileDir,"Select ET stations file", filters, 2);
-
-    ETFileDir = QFileInfo(sss).absolutePath()+"/";
-    ETFileName = QFileInfo(sss).fileName(); //baseName();
-    E_ETName->setText(ETFileDir + ETFileName);
-}
-//--------------------------------------------------------------------
-// void lisemqt::on_checkWaveInUser_toggled(bool checked)
-// {
-//     groupWaveUser->setEnabled(checked);
-// }
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_DischargeShow_clicked()
-{
-    showTextfile(DischargeinDir + DischargeinFileName);
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_WaveShow_clicked()
-{
-    showTextfile(WaveinDir + WaveinFileName);
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_ETShow_clicked()
-{
-    //qDebug() <<ETFileDir + ETFileName;
-    showTextfile(ETFileDir + ETFileName);
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_DischargeName_clicked()
-{
-    if (!QFileInfo(DischargeinDir).exists() || DischargeinDir.isEmpty())
-        DischargeinDir = currentDir;
-
-    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
-
-    QString sss = getFileorDir(DischargeinDir,"Select ET stations file", filters, 2);
-
-    DischargeinDir = QFileInfo(sss).absolutePath()+"/";
-    DischargeinFileName = QFileInfo(sss).fileName(); //baseName();
-    E_DischargeInName->setText(DischargeinDir + DischargeinFileName);
-
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_WaveInName_clicked()
-{
-    if (!QFileInfo(WaveinDir).exists() || WaveinDir.isEmpty())
-        WaveinDir = currentDir;
-
-    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
-
-    QString sss = getFileorDir(WaveinDir,"Select file with water heights", filters, 2);
-
-    WaveinDir = QFileInfo(sss).absolutePath()+"/";
-    WaveinFileName = QFileInfo(sss).fileName();
-    E_WaveInName->setText(WaveinDir + WaveinFileName);
-
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_RainfallShow_clicked()
-{
-    showTextfile(RainFileDir + RainFileName);
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_RainmapShow_clicked()
-{
-    showTextfile(RainSatFileDir + RainSatFileName);
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_ETmapShow_clicked()
-{
-    showTextfile(ETSatFileDir + ETSatFileName);
-}
-//--------------------------------------------------------------------
+// show any of the text based input files, rainfall, ET, swatre etc
 void lisemqt::showTextfile(QString name)
 {
    // Read text from file
@@ -512,86 +361,266 @@ void lisemqt::showTextfile(QString name)
 
     // Show the dialog
     dialog.show();
-
     dialog.exec();
 }
 //--------------------------------------------------------------------
-//OBSOLETE
-void lisemqt::showTextfileOld(QString name)
+void lisemqt::on_toolButton_satImageName_clicked()
 {
+    QString path;
 
-    QFile file(name);
-    if (!file.open(QFile::ReadWrite | QFile::Text))
+    satImageFileDir = findValidDir(satImageFileDir, false);
+
+    path = QFileDialog::getOpenFileName(this,
+                                        QString("Select background satellite image file"),
+                                        satImageFileDir,"GeoTiff (*.tif)");
+    if(!path.isEmpty())
     {
-        QMessageBox::warning(this, QString("openLISEM"),
-                             QString("Cannot read file %1:\n%2.")
-                             .arg(name)
-                             .arg(file.errorString()));
-        return;
+        QFileInfo fi(path);
+        satImageFileName = fi.fileName();
+        satImageFileDir = CheckDir(fi.absolutePath(), false);
+        E_satImageName->setText( satImageFileDir + satImageFileName );
     }
+}
 
-    QString modifiedContents;
-    QTextStream in(&file);
-
-    QPlainTextEdit *view = new QPlainTextEdit(in.readAll());
-    view->setWindowTitle(RainFileName);
-    view->setMinimumWidth(400);
-    view->setMinimumHeight(500);
-    view->setAttribute(Qt::WA_DeleteOnClose);
-    view->show();
-    if (view->document()->isModified())
-    {
-        int ret =
-                QMessageBox::question(this, QString("openLISEM"),
-                                      QString("You have modified the contents of this file.\n"
-                                              "Do you want to save it?"),
-                                      QMessageBox::Ok |QMessageBox::Cancel,QMessageBox::Cancel);
-        if (ret == QMessageBox::Ok)
-        {
-            // Don't take the address of a temporary!
-            // in.setString(&view->toPlainText());
-            modifiedContents = view->toPlainText();
-            in.setString(&modifiedContents);
-        }
-    }
-
-    file.close();
+//## METEO dialogs ##//
+//---------------------------------------------------------------------------
+void lisemqt::on_checkRainfall_toggled(bool checked)
+{
+    groupRainfall->setEnabled(checked);
 }
 //--------------------------------------------------------------------
-// void lisemqt::on_E_EndTimeDay_returnPressed()
-// {
-//     int daye = E_EndTimeDay->text().split(":")[0].toInt();
-//     int mine = E_EndTimeDay->text().split(":")[1].toInt();
-//     daye = qMax(1,qMin(daye, 366));
-//     if (mine > 1440) {
-//         daye = mine/1440 + 1;
-//         mine = mine % 1440;
-//     }
-//     E_EndTimeDay->setText(QString("%1:%2").arg(daye,3,10,QLatin1Char('0')).arg(mine,4,10,QLatin1Char('0')));
-// }
+void lisemqt::on_toolButton_rainsatName_clicked()
+{
+    if (!QFileInfo(RainSatFileDir).exists() || RainSatFileDir.isEmpty())
+        RainSatFileDir = RainFileDir;
+    if (!QFileInfo(RainSatFileDir).exists() || RainSatFileDir.isEmpty())
+        RainSatFileDir = currentDir;
+
+    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
+    QString sss = getFileorDir(RainSatFileDir,"Select rainfall map list table", filters, 2);
+
+    RainSatFileDir = QFileInfo(sss).absolutePath()+"/";
+    RainSatFileName = QFileInfo(sss).fileName(); //baseName();
+
+    E_RainsatName->setText(RainSatFileDir + RainSatFileName);
+}
 //--------------------------------------------------------------------
-// void lisemqt::on_E_BeginTimeDay_returnPressed()
-// {
-//        int daye = E_BeginTimeDay->text().split(":")[0].toInt();
-//        int mine = E_BeginTimeDay->text().split(":")[1].toInt();
-//        daye = qMax(1,qMin(daye, 366));
-//        if (mine > 1440) {
-//            daye = mine/1440 + 1;
-//            mine = mine % 1440;
-//        }
-//        E_BeginTimeDay->setText(QString("%1:%2").arg(daye,3,10,QLatin1Char('0')).arg(mine,4,10,QLatin1Char('0')));
-// }
+void lisemqt::on_toolButton_RainfallName_clicked()
+{
+    if (!QFileInfo(RainFileDir).exists() || RainFileDir.isEmpty())
+        RainFileDir = currentDir;
+
+    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
+    QString sss = getFileorDir(RainFileDir,"Select rainfall station table", filters, 2);
+
+    RainFileDir = QFileInfo(sss).absolutePath()+"/";
+    RainFileName = QFileInfo(sss).fileName();
+
+    E_RainfallName->setText(RainFileDir + RainFileName);
+
+}
 //--------------------------------------------------------------------
-// void lisemqt::on_checkStationaryBaseflow_toggled(bool checked)
-// {
-//     if (checked) checkChannelInfil->setChecked(false);
-//    // doChannelBaseflow = checked;
-// }
-// //--------------------------------------------------------------------
-// void lisemqt::on_checkChannelInfil_toggled(bool checked)
-// {
-//     if (checked) checkStationaryBaseflow->setChecked(false);
-// }
+void lisemqt::on_toolButton_RainfallShow_clicked()
+{
+    showTextfile(RainFileDir + RainFileName);
+}
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_RainmapShow_clicked()
+{
+    showTextfile(RainSatFileDir + RainSatFileName);
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_E_RainsatName_returnPressed()
+{
+    if (E_RainsatName->text() == "") {
+        RainSatFileDir = "";
+        RainSatFileName = "";
+    }
+
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_E_RainfallName_returnPressed()
+{
+    if (E_RainfallName->text() == "") {
+        RainFileDir  = "";
+        RainFileName = "";
+    }
+}
+
+//---------------------------------------------------------------------------
+void lisemqt::on_checkET_toggled(bool checked)
+{
+    groupET->setEnabled(checked);
+    checkDailyET->setEnabled(checked);
+    E_longtimestep->setVisible(checked);
+    E_longtimestep->setEnabled(checked);
+}
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_ETName_clicked()
+{
+    if (!QFileInfo(ETFileDir).exists() || ETFileDir.isEmpty())
+        ETFileDir = currentDir;
+
+    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
+
+    QString sss = getFileorDir(ETFileDir,"Select ET stations file", filters, 2);
+
+    ETFileDir = QFileInfo(sss).absolutePath()+"/";
+    ETFileName = QFileInfo(sss).fileName(); //baseName();
+    E_ETName->setText(ETFileDir + ETFileName);
+}
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_ETsatName_clicked()
+{
+  //  ETSatFileDir = ETFileDir;
+
+    if (!QFileInfo(ETSatFileDir).exists() || ETSatFileDir.isEmpty())
+        ETSatFileDir = RainSatFileDir;
+    if (!QFileInfo(ETSatFileDir).exists() || ETSatFileDir.isEmpty())
+        ETSatFileDir = currentDir;
+    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
+
+    QString sss = getFileorDir(ETSatFileDir,"Select ET map list table", filters, 2);
+
+    ETSatFileDir = QFileInfo(sss).absolutePath()+"/";
+    ETSatFileName = QFileInfo(sss).fileName(); //baseName();
+
+    E_ETSatName->setText(ETSatFileDir + ETSatFileName);
+}
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_ETShow_clicked()
+{
+    showTextfile(ETFileDir + ETFileName);
+}
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_ETmapShow_clicked()
+{
+    showTextfile(ETSatFileDir + ETSatFileName);
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_E_ETName_returnPressed()
+{
+    if (E_ETName->text() == "") {
+        ETFileDir = "";
+        ETFileName = "";
+    }
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_E_ETsatName_returnPressed()
+{
+    if (E_ETName->text() == "") {
+        ETSatFileDir = "";
+        ETSatFileName = "";
+    }
+}
+
+//---------------------------------------------------------------------------
+void lisemqt::on_checkSnowmelt_toggled(bool checked)
+{
+    groupSnow->setEnabled(checked);
+    radioGroupSnowmelt->setEnabled(checked);
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_toolButton_SnowmeltName_clicked()
+{
+    if (!QFileInfo(SnowmeltFileDir).exists() || SnowmeltFileDir.isEmpty())
+        SnowmeltFileDir = currentDir;
+
+    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
+
+    QString sss = getFileorDir(SnowmeltFileDir,"Select ET stations file", filters, 2);
+
+    SnowmeltFileDir = QFileInfo(sss).absolutePath()+"/";
+    SnowmeltFileName = QFileInfo(sss).fileName(); //baseName();
+    E_SnowmeltName->setText(SnowmeltFileDir + SnowmeltFileName);
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_toolButton_SnowmeltSatName_clicked()
+{
+    if (!QFileInfo(SnowmeltSatFileDir).exists() || SnowmeltSatFileDir.isEmpty())
+        SnowmeltSatFileDir = RainSatFileDir;
+    if (!QFileInfo(SnowmeltSatFileDir).exists() || SnowmeltSatFileDir.isEmpty())
+        SnowmeltSatFileDir = currentDir;
+    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
+
+    QString sss = getFileorDir(SnowmeltSatFileDir,"Select ET map list table", filters, 2);
+
+    SnowmeltSatFileDir = QFileInfo(sss).absolutePath()+"/";
+    SnowmeltSatFileName = QFileInfo(sss).fileName(); //baseName();
+
+    E_SnowmeltSatName->setText(SnowmeltSatFileDir + SnowmeltSatFileName);
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_toolButton_SnowmeltShow_clicked()
+{
+   showTextfile(SnowmeltFileDir + SnowmeltFileName);
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_toolButton_SnowmeltmapShow_clicked()
+{
+   showTextfile(SnowmeltSatFileDir + SnowmeltSatFileName);
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_E_SnowmeltName_returnPressed()
+{
+    if (E_SnowmeltName->text() == "") {
+        SnowmeltFileDir = "";
+        SnowmeltFileName = "";
+    }
+}
+//---------------------------------------------------------------------------
+void lisemqt::on_E_SnowmeltSatName_returnPressed()
+{
+    if (E_SnowmeltSatName->text() == "") {
+        SnowmeltSatFileDir = "";
+        SnowmeltSatFileName = "";
+    }
+}
+
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_DischargeName_clicked()
+{
+    if (!QFileInfo(DischargeinDir).exists() || DischargeinDir.isEmpty())
+        DischargeinDir = currentDir;
+
+    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
+
+    QString sss = getFileorDir(DischargeinDir,"Select ET stations file", filters, 2);
+
+    DischargeinDir = QFileInfo(sss).absolutePath()+"/";
+    DischargeinFileName = QFileInfo(sss).fileName(); //baseName();
+    E_DischargeInName->setText(DischargeinDir + DischargeinFileName);
+
+}
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_DischargeShow_clicked()
+{
+    showTextfile(DischargeinDir + DischargeinFileName);
+}
+
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_WaveInName_clicked()
+{
+    if (!QFileInfo(WaveinDir).exists() || WaveinDir.isEmpty())
+        WaveinDir = currentDir;
+
+    QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
+
+    QString sss = getFileorDir(WaveinDir,"Select file with water heights", filters, 2);
+
+    WaveinDir = QFileInfo(sss).absolutePath()+"/";
+    WaveinFileName = QFileInfo(sss).fileName();
+    E_WaveInName->setText(WaveinDir + WaveinFileName);
+
+}
+//--------------------------------------------------------------------
+void lisemqt::on_toolButton_WaveShow_clicked()
+{
+    showTextfile(WaveinDir + WaveinFileName);
+}
+
+
+//### other options interface ##/
 //--------------------------------------------------------------------
 void lisemqt::on_E_EfficiencyDETCH_currentIndexChanged(int index)
 {
@@ -612,7 +641,17 @@ void lisemqt::on_E_floodMinHeight_valueChanged(double)
     label_40->setText(QString("Runoff (mm),h<%1)").arg(E_floodMinHeight->value()*1000));
 }
 
-//--------------------------------------------------------------------
+//---------------------------------------------------------------------------
+void lisemqt::on_checkInterception_toggled(bool checked)
+{
+    groupInterception->setEnabled(checked);
+}
+
+//---------------------------------------------------------------------------
+void lisemqt::on_checkInfiltration_toggled(bool checked)
+{
+    groupInfiltration->setEnabled(checked);
+}//--------------------------------------------------------------------
 void lisemqt::on_toolButton_SwatreTableDir_clicked()
 {
     if (!QFileInfo(SwatreTableDir).exists() || SwatreTableDir.isEmpty())
@@ -624,11 +663,6 @@ void lisemqt::on_toolButton_SwatreTableDir_clicked()
     SwatreTableDir = QFileInfo(sss).absolutePath()+"/";
 
     E_SwatreTableDir->setText(SwatreTableDir);
-}
-//--------------------------------------------------------------------
-void lisemqt::on_toolButton_SwatreTableShow_clicked()
-{
-    showTextfile(SwatreTableName);
 }
 //--------------------------------------------------------------------
 void lisemqt::on_toolButton_SwatreTableName_clicked()
@@ -646,41 +680,11 @@ void lisemqt::on_toolButton_SwatreTableName_clicked()
     E_SwatreTableName->setText(SwatreTableName);
 }
 //--------------------------------------------------------------------
-void lisemqt::on_toolButton_satImageName_clicked()
+void lisemqt::on_toolButton_SwatreTableShow_clicked()
 {
-    QString path;
+    showTextfile(SwatreTableName);
+}
 
-    satImageFileDir = findValidDir(satImageFileDir, false);
-
-    path = QFileDialog::getOpenFileName(this,
-                                        QString("Select background satellite image file"),
-                                        satImageFileDir,"GeoTiff (*.tif)");
-    if(!path.isEmpty())
-    {
-        QFileInfo fi(path);
-        satImageFileName = fi.fileName();
-        satImageFileDir = CheckDir(fi.absolutePath(), false);
-        E_satImageName->setText( satImageFileDir + satImageFileName );
-    }
-}
-//---------------------------------------------------------------------------
-void lisemqt::on_checkRainfall_toggled(bool checked)
-{
-    groupRainfall->setEnabled(checked);
-}
-//---------------------------------------------------------------------------
-void lisemqt::on_checkET_toggled(bool checked)
-{
-    groupET->setEnabled(checked);
-    checkDailyET->setEnabled(checked);
-    E_longtimestep->setVisible(checked);
-    E_longtimestep->setEnabled(checked);
-}
-//---------------------------------------------------------------------------
-void lisemqt::on_checkInterception_toggled(bool checked)
-{
-    groupInterception->setEnabled(checked);
-}
 //---------------------------------------------------------------------------
 void lisemqt::on_E_OFWaveType_currentIndexChanged(int index)
 {
@@ -688,18 +692,12 @@ void lisemqt::on_E_OFWaveType_currentIndexChanged(int index)
     groupWaveUser->setEnabled(index > 0);
     groupAdvSWOF->setEnabled(index > 0);
 }
-//---------------------------------------------------------------------------
-void lisemqt::on_checkInfiltration_toggled(bool checked)
-{
-    groupInfiltration->setEnabled(checked);
-}
+
 //---------------------------------------------------------------------------
 void lisemqt::on_checkIncludeChannel_toggled(bool checked)
 {
     groupChannelParams->setEnabled(checked);
-    //checkMapChannels->setEnabled(checked);
     groupAdvChannel->setEnabled(checked);
-   // checkMapNameModel(CHANNELMAPS, 0, checked);
 }
 //---------------------------------------------------------------------------
 void lisemqt::on_checkDoErosion_toggled(bool checked)
@@ -726,7 +724,7 @@ void lisemqt::on_checkDoErosion_toggled(bool checked)
     label_105->setEnabled(checked);
     label_45->setEnabled(checked);
 
-    checkMapNameModel(EROSIONMAPS, 0, checked);
+    //checkMapNameModel(EROSIONMAPS, 0, checked);
 }
 //---------------------------------------------------------------------------
 void lisemqt::on_checkPestcides_toggled(bool checked)
@@ -734,6 +732,7 @@ void lisemqt::on_checkPestcides_toggled(bool checked)
     groupPesticides->setEnabled(checked);
 
 }
+
 //---------------------------------------------------------------------------
 void lisemqt::on_E_PestKfilm_editingFinished()
 {
@@ -749,6 +748,7 @@ void lisemqt::on_E_PestKfilm_editingFinished()
     double v = QLocale::c().toDouble(s);
     E_PestKfilm->setText(QString::number(v));
 }
+
 //---------------------------------------------------------------------------
 void lisemqt::on_checkInfrastructure_toggled(bool checked)
 {
@@ -760,6 +760,7 @@ void lisemqt::on_checkInfrastructure_toggled(bool checked)
     checkMapRoads->setEnabled(checked);
     checkMapBuffers->setEnabled(checked);
 }
+
 //---------------------------------------------------------------------------
 void lisemqt::on_checkConservation_toggled(bool checked)
 {
@@ -767,37 +768,7 @@ void lisemqt::on_checkConservation_toggled(bool checked)
     groupConservationSed->setEnabled(checked);
 
 }
-//---------------------------------------------------------------------------
-void lisemqt::on_toolButton_ShowRunfile_clicked()
-{
-    //qDebug() << E_runFileList->currentText();
-    showTextfile(E_runFileList->currentText());
-}
-//---------------------------------------------------------------------------
-void lisemqt::on_E_ETName_returnPressed()
-{
-    if (E_ETName->text() == "") {
-        ETFileDir = "";
-        ETFileName = "";
-    }
-}
-//---------------------------------------------------------------------------
-void lisemqt::on_E_RainsatName_returnPressed()
-{
-    if (E_RainsatName->text() == "") {
-        RainSatFileDir = "";
-        RainSatFileName = "";
-    }
 
-}
-//---------------------------------------------------------------------------
-void lisemqt::on_E_RainfallName_returnPressed()
-{
-    if (E_RainfallName->text() == "") {
-        RainFileDir  = "";
-        RainFileName = "";
-    }
-}
 //---------------------------------------------------------------------------
 void lisemqt::on_spinSoilLayers_valueChanged(int arg1)
 {
@@ -937,3 +908,10 @@ void lisemqt::on_E_FlowBoundary_valueChanged(int arg1)
         flowboundary = true;
 }
 //---------------------------------------------------------------
+//--------------------------------------------------------------------
+
+void lisemqt::on_check2DDiagonalFlow_toggled(bool checked)
+{
+    E_pitValue->setEnabled(checked);
+    label_135->setEnabled(checked);
+}

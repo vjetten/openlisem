@@ -573,8 +573,23 @@ void lisemqt::ParseInputData()
             if (p1.compare("ET maplist name")==0) ETSatFileName = p;
         }
 
-        //if (p1.compare("Snowmelt Directory")==0) SnowmeltFileDir = CheckDir(p, false);
-        //if (p1.compare("Snowmelt file")==0) SnowmeltFileName = p;
+        if (radioSnowmeltfile->isChecked()) {
+            if (p1.compare("Snowmelt Directory")==0) {
+                SnowmeltFileDir = findDir(p, false, false);
+                if (SnowmeltFileDir.isEmpty())
+                    SnowmeltFileDir = CheckDir(p, false);
+            }
+            if (p1.compare("Snowmelt file")==0) SnowmeltFileName = p;
+        }
+
+        if (radioSnowmeltSatfile->isChecked()) {
+            if (p1.compare("Snowmelt Map Directory")==0) {
+               SnowmeltSatFileDir = findDir(p, false, false);
+                if (SnowmeltSatFileDir.isEmpty())
+                    SnowmeltSatFileDir = CheckDir(p, false);
+            }
+            if (p1.compare("Snowmelt maplist name")==0) SnowmeltSatFileName = p;
+        }
 
         if (checkDischargeUser->isChecked()) {
             if (p1.compare("Discharge inflow directory")==0) {
@@ -652,7 +667,7 @@ void lisemqt::ParseInputData()
     }
 
     // RUN a number of checks
-
+    // default names if needed
     if (checkRainfall->isChecked()) {
         E_RainsatName->setText(RainSatFileDir + RainSatFileName);
         //qDebug() << RainSatFileName << RainSatFileDir;
@@ -669,7 +684,6 @@ void lisemqt::ParseInputData()
         }
     }
 
-
     if (checkET->isChecked()) {
         E_ETName->setText(ETFileDir + ETFileName);
         if (!QFileInfo(E_ETName->text()).exists() && !E_ETName->text().isEmpty())
@@ -678,11 +692,27 @@ void lisemqt::ParseInputData()
             E_ETName->setText(ETFileDir + ETFileName);
         }
 
-        E_ETsatName->setText(ETSatFileDir + ETSatFileName);
-        if (!QFileInfo(E_ETsatName->text()).exists() && !E_ETsatName->text().isEmpty())
+        E_ETSatName->setText(ETSatFileDir + ETSatFileName);
+        if (!QFileInfo(E_ETSatName->text()).exists() && !E_ETSatName->text().isEmpty())
         {
             ETSatFileDir = QString(E_WorkDir + "rain/");
-            E_ETsatName->setText(ETSatFileDir + ETSatFileName);
+            E_ETSatName->setText(ETSatFileDir + ETSatFileName);
+        }
+    }
+
+    if (checkSnowmelt->isChecked()) {
+        E_SnowmeltName->setText(SnowmeltFileDir + SnowmeltFileName);
+        if (!QFileInfo(E_SnowmeltName->text()).exists() && !E_SnowmeltName->text().isEmpty())
+        {
+            SnowmeltFileDir = QString(E_WorkDir+"rain/");
+            E_SnowmeltName->setText(SnowmeltFileDir + SnowmeltFileName);
+        }
+
+        E_SnowmeltSatName->setText(SnowmeltSatFileDir + SnowmeltSatFileName);
+        if (!QFileInfo(E_SnowmeltSatName->text()).exists() && !E_SnowmeltSatName->text().isEmpty())
+        {
+            SnowmeltSatFileDir = QString(E_WorkDir + "rain/");
+            E_SnowmeltSatName->setText(SnowmeltSatFileDir + SnowmeltSatFileName);
         }
     }
 
@@ -704,13 +734,7 @@ void lisemqt::ParseInputData()
         }
     }
 
-//    E_SnowmeltName->setText(SnowmeltFileDir + SnowmeltFileName);
-//    if (!QFileInfo(E_SnowmeltName->text()).exists())
-//    {
-//        SnowmeltFileDir = QString(E_WorkDir + "rain/");
-//        E_SnowmeltName->setText(ETFileDir + SnowmeltFileName);
-//    }
-
+    // backgorund image in map display
     E_satImageName->setText(satImageFileDir+satImageFileName);
    // on_checksatImage_toggled(checksatImage->isChecked());
     if (!QFileInfo(E_satImageName->text()).exists()) {

@@ -305,12 +305,14 @@ public:
     QString ETFileDir;
     QString ETSatFileName;
     QString ETSatFileDir;
+    QString SnowmeltFileName;
+    QString SnowmeltFileDir;
+    QString SnowmeltSatFileName;
+    QString SnowmeltSatFileDir;
     QString DischargeinDir;
     QString DischargeinFileName;
     QString WaveinDir;
     QString WaveinFileName;
-    QString SnowmeltFileName;
-    QString SnowmeltFileDir;
     QString SwatreTableName;
     QString SwatreTableDir;
     QStringList DEFmaps;
@@ -358,7 +360,6 @@ public:
 
     void doCheckRainfall(bool);
     void showTextfile(QString name);
-    void showTextfileOld(QString name);
 
     void runmodelNew();
 
@@ -557,8 +558,6 @@ private slots:
 
     void on_checkInfiltration_toggled(bool checked);
 
-    void on_toolButton_ShowRunfile_clicked();
-
     void on_checkInfrastructure_toggled(bool checked);
 
     void on_E_ETName_returnPressed();
@@ -592,6 +591,22 @@ private slots:
     void on_checkPestcides_toggled(bool checked);
 
     void on_E_PestKfilm_editingFinished();
+
+    void on_checkSnowmelt_toggled(bool checked);
+
+    void on_toolButton_SnowmeltName_clicked();
+
+    void on_toolButton_SnowmeltSatName_clicked();
+
+    void on_toolButton_SnowmeltShow_clicked();
+
+    void on_toolButton_SnowmeltmapShow_clicked();
+
+    void on_E_ETsatName_returnPressed();
+
+    void on_E_SnowmeltName_returnPressed();
+
+    void on_E_SnowmeltSatName_returnPressed();
 
 private:
     QNetworkAccessManager *manager;

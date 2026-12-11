@@ -237,17 +237,17 @@ void TWorld::ParseRunfileData(void)
         if (p1.compare("Rainfall interval")==0)        SwitchRainInterval = iii == 1;
         if (p1.compare("Rainfall depth")==0)           SwitchRainDepth = iii == 1;
         if (p1.compare("Use Rainfall maps")==0)        SwitchRainfallSatellite = iii == 1;
-        if (p1.compare("Daily ET")==0)                 SwitchDailyET = iii == 1;
-        if (p1.compare("ET latitude")==0)              ETlatitude = valc;
-       // if (p1.compare("ET start day")==0)             ETstartday = p.valc;
-        if (p1.compare("long timestep")==0)            longdt = valc;
         if (p1.compare("Rainfall ID interpolation")==0)SwitchIDinterpolation = iii == 1;
 
         if (p1.compare("Include ET")==0)               SwitchIncludeET = iii == 1;
         if (p1.compare("Use ET maps")==0)              SwitchETSatellite = iii == 1;
+        if (p1.compare("Daily ET")==0)                 SwitchDailyET = iii == 1;
+        if (p1.compare("ET latitude")==0)              ETlatitude = valc;
+       // if (p1.compare("ET start day")==0)             ETstartday = p.valc;
+        if (p1.compare("long timestep")==0)            longdt = valc;
 
-        if (p1.compare("Include Snowmelt")==0)               SwitchIncludeET = iii == 1;
-        if (p1.compare("Use snowmelt maps")==0)              SwitchETSatellite = iii == 1;
+        if (p1.compare("Include Snowmelt")==0)         SwitchSnowmelt = iii == 1;
+        if (p1.compare("Use snowmelt maps")==0)        SwitchSnowmeltSatellite = iii == 1;
         if (p1.compare("Snowmelt depth")==0)           SwitchSnowDepth = iii == 1;
 
         // interception
@@ -617,16 +617,25 @@ void TWorld::ParseRunfileData(void)
 
     }
 
-    if (SwitchRainfallSatellite)
-        rainSatFileName = rainSatFileDir+rainSatFileName;
-    else
-        rainFileName = rainFileDir+rainFileName;
+    if (SwitchRainfall) {
+        if (SwitchRainfallSatellite)
+            rainSatFileName = rainSatFileDir+rainSatFileName;
+        else
+            rainFileName = rainFileDir+rainFileName;
+    }
 
     if (SwitchIncludeET) {
         if (SwitchETSatellite)
             ETSatFileName = ETSatFileDir + ETSatFileName;
         else
             ETFileName = ETFileDir + ETFileName;
+    }
+
+    if (SwitchSnowmelt) {
+        if (SwitchSnowmeltSatellite)
+            snowmeltSatFileName = snowmeltSatFileDir+snowmeltSatFileName;
+        else
+            snowmeltFileName = snowmeltFileDir+snowmeltFileName;
     }
 
     if (SwitchDischargeUser) {

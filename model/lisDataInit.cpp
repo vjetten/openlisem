@@ -2047,10 +2047,10 @@ void TWorld::IntializeOptions(void)
     ETSatFileDir.clear();
     dischargeinFileDir.clear();
     dischargeinFileName.clear();
-//    snowmeltFileName.clear();
-//    snowmeltFileDir.clear();
-//    snowmeltSatFileName.clear();
-//    snowmeltSatFileDir.clear();
+    snowmeltFileName.clear();
+    snowmeltFileDir.clear();
+    snowmeltSatFileName.clear();
+    snowmeltSatFileDir.clear();
     SwatreTableDir.clear();
     SwatreTableName.clear();
     resultFileName.clear();

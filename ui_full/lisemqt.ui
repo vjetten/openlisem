@@ -10,7 +10,7 @@
     <x>0</x>
     <y>0</y>
     <width>1814</width>
-    <height>984</height>
+    <height>1033</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -2246,7 +2246,7 @@
                   <enum>QTabWidget::TabShape::Rounded</enum>
                  </property>
                  <property name="currentIndex">
-                  <number>0</number>
+                  <number>1</number>
                  </property>
                  <property name="iconSize">
                   <size>
@@ -3059,178 +3059,6 @@
                         </property>
                        </widget>
                       </item>
-                      <item row="0" column="0" colspan="4">
-                       <layout class="QGridLayout" name="gridLayout_47">
-                        <property name="spacing">
-                         <number>0</number>
-                        </property>
-                        <item row="0" column="0">
-                         <widget class="QRadioButton" name="radioETfile">
-                          <property name="enabled">
-                           <bool>true</bool>
-                          </property>
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="font">
-                           <font>
-                            <pointsize>8</pointsize>
-                            <bold>false</bold>
-                            <underline>false</underline>
-                            <kerning>true</kerning>
-                           </font>
-                          </property>
-                          <property name="text">
-                           <string>ET station file</string>
-                          </property>
-                          <property name="checked">
-                           <bool>true</bool>
-                          </property>
-                         </widget>
-                        </item>
-                        <item row="0" column="1">
-                         <widget class="QLineEdit" name="E_ETName">
-                          <property name="enabled">
-                           <bool>true</bool>
-                          </property>
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="font">
-                           <font>
-                            <pointsize>8</pointsize>
-                            <bold>false</bold>
-                            <underline>false</underline>
-                            <kerning>true</kerning>
-                           </font>
-                          </property>
-                         </widget>
-                        </item>
-                        <item row="0" column="2">
-                         <widget class="QToolButton" name="toolButton_ETName">
-                          <property name="enabled">
-                           <bool>true</bool>
-                          </property>
-                          <property name="font">
-                           <font>
-                            <pointsize>8</pointsize>
-                            <bold>false</bold>
-                            <underline>false</underline>
-                            <kerning>true</kerning>
-                           </font>
-                          </property>
-                          <property name="text">
-                           <string>...</string>
-                          </property>
-                          <property name="icon">
-                           <iconset resource="../resources/openlisem.qrc">
-                            <normaloff>:/2X/Folder-Open-icon.png</normaloff>:/2X/Folder-Open-icon.png</iconset>
-                          </property>
-                         </widget>
-                        </item>
-                        <item row="0" column="3">
-                         <widget class="QToolButton" name="toolButton_ETShow">
-                          <property name="enabled">
-                           <bool>true</bool>
-                          </property>
-                          <property name="font">
-                           <font>
-                            <pointsize>8</pointsize>
-                            <bold>false</bold>
-                            <underline>false</underline>
-                            <kerning>true</kerning>
-                           </font>
-                          </property>
-                          <property name="text">
-                           <string>...</string>
-                          </property>
-                          <property name="icon">
-                           <iconset resource="../resources/openlisem.qrc">
-                            <normaloff>:/2X/onewfile2X.png</normaloff>:/2X/onewfile2X.png</iconset>
-                          </property>
-                         </widget>
-                        </item>
-                        <item row="1" column="0">
-                         <widget class="QRadioButton" name="radioETSatfile">
-                          <property name="enabled">
-                           <bool>true</bool>
-                          </property>
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="font">
-                           <font>
-                            <pointsize>8</pointsize>
-                            <bold>false</bold>
-                            <underline>false</underline>
-                            <kerning>true</kerning>
-                           </font>
-                          </property>
-                          <property name="text">
-                           <string>ET map file list</string>
-                          </property>
-                         </widget>
-                        </item>
-                        <item row="1" column="1">
-                         <widget class="QLineEdit" name="E_ETsatName">
-                          <property name="enabled">
-                           <bool>false</bool>
-                          </property>
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="font">
-                           <font>
-                            <pointsize>8</pointsize>
-                            <bold>false</bold>
-                            <underline>false</underline>
-                            <kerning>true</kerning>
-                           </font>
-                          </property>
-                         </widget>
-                        </item>
-                        <item row="1" column="2">
-                         <widget class="QToolButton" name="toolButton_ETsatName">
-                          <property name="enabled">
-                           <bool>false</bool>
-                          </property>
-                          <property name="text">
-                           <string>...</string>
-                          </property>
-                          <property name="icon">
-                           <iconset resource="../resources/openlisem.qrc">
-                            <normaloff>:/2X/Folder-Open-icon.png</normaloff>:/2X/Folder-Open-icon.png</iconset>
-                          </property>
-                         </widget>
-                        </item>
-                        <item row="1" column="3">
-                         <widget class="QToolButton" name="toolButton_ETmapShow">
-                          <property name="enabled">
-                           <bool>false</bool>
-                          </property>
-                          <property name="text">
-                           <string>...</string>
-                          </property>
-                          <property name="icon">
-                           <iconset resource="../resources/openlisem.qrc">
-                            <normaloff>:/2X/onewfile2X.png</normaloff>:/2X/onewfile2X.png</iconset>
-                          </property>
-                         </widget>
-                        </item>
-                       </layout>
-                      </item>
                       <item row="4" column="2">
                        <widget class="QDoubleSpinBox" name="E_rainfallETA_threshold">
                         <property name="enabled">
@@ -3289,6 +3117,180 @@
                         <property name="text">
                          <string>Evapotranspiration stops when rainfall is more than (mm/h):</string>
                         </property>
+                       </widget>
+                      </item>
+                      <item row="0" column="0" colspan="4">
+                       <widget class="QWidget" name="radiogroupET" native="true">
+                        <layout class="QGridLayout" name="gridLayout_47">
+                         <property name="spacing">
+                          <number>0</number>
+                         </property>
+                         <item row="0" column="0">
+                          <widget class="QRadioButton" name="radioETfile">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
+                           <property name="sizePolicy">
+                            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                             <horstretch>0</horstretch>
+                             <verstretch>0</verstretch>
+                            </sizepolicy>
+                           </property>
+                           <property name="font">
+                            <font>
+                             <pointsize>8</pointsize>
+                             <bold>false</bold>
+                             <underline>false</underline>
+                             <kerning>true</kerning>
+                            </font>
+                           </property>
+                           <property name="text">
+                            <string>ET station file</string>
+                           </property>
+                           <property name="checked">
+                            <bool>true</bool>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="0" column="1">
+                          <widget class="QLineEdit" name="E_ETName">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
+                           <property name="sizePolicy">
+                            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                             <horstretch>0</horstretch>
+                             <verstretch>0</verstretch>
+                            </sizepolicy>
+                           </property>
+                           <property name="font">
+                            <font>
+                             <pointsize>8</pointsize>
+                             <bold>false</bold>
+                             <underline>false</underline>
+                             <kerning>true</kerning>
+                            </font>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="0" column="2">
+                          <widget class="QToolButton" name="toolButton_ETName">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
+                           <property name="font">
+                            <font>
+                             <pointsize>8</pointsize>
+                             <bold>false</bold>
+                             <underline>false</underline>
+                             <kerning>true</kerning>
+                            </font>
+                           </property>
+                           <property name="text">
+                            <string>...</string>
+                           </property>
+                           <property name="icon">
+                            <iconset resource="../resources/openlisem.qrc">
+                             <normaloff>:/2X/Folder-Open-icon.png</normaloff>:/2X/Folder-Open-icon.png</iconset>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="0" column="3">
+                          <widget class="QToolButton" name="toolButton_ETShow">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
+                           <property name="font">
+                            <font>
+                             <pointsize>8</pointsize>
+                             <bold>false</bold>
+                             <underline>false</underline>
+                             <kerning>true</kerning>
+                            </font>
+                           </property>
+                           <property name="text">
+                            <string>...</string>
+                           </property>
+                           <property name="icon">
+                            <iconset resource="../resources/openlisem.qrc">
+                             <normaloff>:/2X/onewfile2X.png</normaloff>:/2X/onewfile2X.png</iconset>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="1" column="0">
+                          <widget class="QRadioButton" name="radioETSatfile">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
+                           <property name="sizePolicy">
+                            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                             <horstretch>0</horstretch>
+                             <verstretch>0</verstretch>
+                            </sizepolicy>
+                           </property>
+                           <property name="font">
+                            <font>
+                             <pointsize>8</pointsize>
+                             <bold>false</bold>
+                             <underline>false</underline>
+                             <kerning>true</kerning>
+                            </font>
+                           </property>
+                           <property name="text">
+                            <string>ET map file list</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="1" column="1">
+                          <widget class="QLineEdit" name="E_ETSatName">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
+                           <property name="sizePolicy">
+                            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                             <horstretch>0</horstretch>
+                             <verstretch>0</verstretch>
+                            </sizepolicy>
+                           </property>
+                           <property name="font">
+                            <font>
+                             <pointsize>8</pointsize>
+                             <bold>false</bold>
+                             <underline>false</underline>
+                             <kerning>true</kerning>
+                            </font>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="1" column="2">
+                          <widget class="QToolButton" name="toolButton_ETsatName">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
+                           <property name="text">
+                            <string>...</string>
+                           </property>
+                           <property name="icon">
+                            <iconset resource="../resources/openlisem.qrc">
+                             <normaloff>:/2X/Folder-Open-icon.png</normaloff>:/2X/Folder-Open-icon.png</iconset>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="1" column="3">
+                          <widget class="QToolButton" name="toolButton_ETmapShow">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
+                           <property name="text">
+                            <string>...</string>
+                           </property>
+                           <property name="icon">
+                            <iconset resource="../resources/openlisem.qrc">
+                             <normaloff>:/2X/onewfile2X.png</normaloff>:/2X/onewfile2X.png</iconset>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
                        </widget>
                       </item>
                      </layout>
@@ -3818,7 +3820,10 @@
                     </widget>
                    </item>
                    <item row="4" column="0">
-                    <widget class="QGroupBox" name="groupBox_5">
+                    <widget class="QGroupBox" name="groupSnow">
+                     <property name="enabled">
+                      <bool>true</bool>
+                     </property>
                      <property name="font">
                       <font>
                        <pointsize>8</pointsize>
@@ -3936,7 +3941,7 @@
                           </widget>
                          </item>
                          <item row="2" column="0">
-                          <widget class="QRadioButton" name="radioButton">
+                          <widget class="QRadioButton" name="radioSnowmeltfile">
                            <property name="sizePolicy">
                             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                              <horstretch>0</horstretch>
@@ -3978,7 +3983,7 @@
                           </widget>
                          </item>
                          <item row="3" column="0">
-                          <widget class="QRadioButton" name="radioButton_10">
+                          <widget class="QRadioButton" name="radioSnowmeltSatfile">
                            <property name="sizePolicy">
                             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                              <horstretch>0</horstretch>
@@ -4011,6 +4016,9 @@
                          </item>
                          <item row="2" column="2">
                           <widget class="QToolButton" name="toolButton_SnowmeltName">
+                           <property name="enabled">
+                            <bool>true</bool>
+                           </property>
                            <property name="text">
                             <string>...</string>
                            </property>
@@ -15886,22 +15894,6 @@
    </hints>
   </connection>
   <connection>
-   <sender>radioETSatfile</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>toolButton_ETsatName</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>238</x>
-     <y>646</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>604</x>
-     <y>649</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
    <sender>checkDischargeUser</sender>
    <signal>toggled(bool)</signal>
    <receiver>E_DischargeInName</receiver>
@@ -16046,22 +16038,6 @@
    </hints>
   </connection>
   <connection>
-   <sender>radioETfile</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>E_ETName</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>231</x>
-     <y>619</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>576</x>
-     <y>621</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
    <sender>checkAddBuildingDEM</sender>
    <signal>toggled(bool)</signal>
    <receiver>E_buildingHeight</receiver>
@@ -16126,38 +16102,6 @@
    </hints>
   </connection>
   <connection>
-   <sender>radioETfile</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>toolButton_ETName</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>231</x>
-     <y>619</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>604</x>
-     <y>622</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>radioETfile</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>toolButton_ETShow</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>231</x>
-     <y>619</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>632</x>
-     <y>622</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
    <sender>radioRainSatFile</sender>
    <signal>toggled(bool)</signal>
    <receiver>toolButton_RainmapShow</receiver>
@@ -16190,22 +16134,6 @@
    </hints>
   </connection>
   <connection>
-   <sender>radioETSatfile</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>toolButton_ETmapShow</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>238</x>
-     <y>646</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>632</x>
-     <y>649</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
    <sender>checkIncludeChannel</sender>
    <signal>toggled(bool)</signal>
    <receiver>checkChannelCulverts</receiver>
@@ -16234,22 +16162,6 @@
     <hint type="destinationlabel">
      <x>568</x>
      <y>447</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>radioETSatfile</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>E_ETsatName</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>238</x>
-     <y>646</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>576</x>
-     <y>648</y>
     </hint>
    </hints>
   </connection>

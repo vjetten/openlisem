@@ -259,8 +259,7 @@ void TWorld::DoModel()
         DEBUG("Intialize Database");
         IntializeData();
 
-        // MC - no_ui probalbly this can be skipped for noInterface??
-        /// TODO
+        // CHECK - no_ui probalbly this can be skipped for noInterface??
         setupDisplayMaps();
         // reset all display output maps for new job
         // must be done after Initialize Data because then we know how large the map is
@@ -268,43 +267,34 @@ void TWorld::DoModel()
 
         if (SwitchRainfall)
         {
-            // RainfallSeries.clear();
-            // RainfallSeriesMaps.clear();
-            // raintime.clear();
             DEBUG("Get Rainfall Data");
             if (SwitchRainfallSatellite) {
                 GetSpatialMeteoData(rainSatFileName, 0);
             } else {
                 GetRainfallStationData(rainFileName);
+                //GetStationMeteoData(rainFileName, 0);
             }
         }
-
+qDebug() << "SwitchIncludeET" << SwitchIncludeET;
         if (SwitchIncludeET)
         {
-            // ETSeries.clear();
-            // ETSeriesMaps.clear();
-            // ETtime.clear();
-
             DEBUG("Get EvapoTranspiaration Data");
             if (SwitchETSatellite) {
                 GetSpatialMeteoData(ETSatFileName, 1);
             } else {
                 GetETStationData(ETFileName);
+                //GetStationMeteoData(ETFileName, 1);
             }
         }
 
-        //SwitchSnowmelt = false;
         if (SwitchSnowmelt)
         {
-            // SnowmeltSeries.clear();
-            // SnowmeltSeriesMaps.clear();
-            // snowmelttime.clear();
-
             DEBUG("Get Snowmelt Data");
             if (SwitchSnowmeltSatellite) {
-                GetSpatialMeteoData(snowmeltSatFileName, 1); // snow form images is not tested!
+                GetSpatialMeteoData(snowmeltSatFileName, 2); // snow form images is not tested!
             } else {
                 GetSnowmeltStationData(snowmeltFileName);
+                //GetStationMeteoData(snowmeltFileName, 2);
             }
 
         }
@@ -551,6 +541,13 @@ void TWorld::GetInputTimeseries()
             GetETMapfromStations(time);   // get rainfall from stations
     }
 
+    if (SwitchSnowmelt) {
+        if (SwitchSnowmeltSatellite)
+            GetSnowmeltMapfromSat(time);
+        else
+            GetSnowmeltMapfromStations(time);  // get snowmelt from stations
+    }
+
     if (SwitchDischargeUser) {
         GetDischargeMapfromStations(time);
     }
@@ -558,13 +555,6 @@ void TWorld::GetInputTimeseries()
     if (SwitchWaveUser) {
         GetWHboundaryMap(time);
     }
-
-//    if (SwitchSnowmelt) {
-//        if (SwitchSnowmeltSatellite)
-//            ; //TODO snowmelt satellite
-//        else
-//            GetSnowmeltMap(time);  // get snowmelt from stations
-//    }
 
 }
 //---------------------------------------------------------------------------

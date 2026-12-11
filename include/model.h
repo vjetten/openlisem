@@ -958,15 +958,19 @@ public:
     void GetRainfallStationData(QString name);   // get input timeseries
     void GetETStationData(QString name);   // get input timeseries
     void GetSnowmeltStationData(QString name);   // get input timeseries
+
     double getTimefromString(QString sss);
     double getmaxRainfall();
     void IDInterpolation();
+
     void GetRainfallMapfromStations(double currenttime);
     void GetRainfallMapfromSat(double currenttime);
     void GetETSatMap(double currenttime);
     void GetETMapfromStations(double currenttime);
     void GetSnowmeltMapfromStations(double currenttime);
-    // user defined water height at boundary
+    void GetSnowmeltMapfromSat(double currenttime);
+
+// user defined water height at boundary
     void GetWHboundaryMap(double currenttime);
     // user defined input discharge, e.g. dam spill
     void GetDischargeMapfromStations(double currenttime);

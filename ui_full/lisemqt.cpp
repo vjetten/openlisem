@@ -943,7 +943,7 @@ void lisemqt::resetTabRainfall()
     E_RainfallName->setText("");
     E_RainsatName->setText("");
     E_ETName->setText("");
-    E_ETsatName->setText("");
+    E_ETSatName->setText("");
 
     checkEventBased->setChecked(false);
 
