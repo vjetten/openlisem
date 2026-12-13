@@ -77,7 +77,7 @@ void TWorld::GetSnowmeltStationData(QString name)
     bool oldformat = (Recs[0].contains(" RUU"));
     // original very old format
     if (oldformat) {
-        ErrorString = "The old RUU file format is not longer supported.";
+        ErrorString = "Snowmelt: the old RUU file format is not longer supported.";
         throw 1;
     }
 
@@ -88,7 +88,7 @@ void TWorld::GetSnowmeltStationData(QString name)
         SL = Recs[count+2].split(QRegularExpression("\\s+"));
         // check nr of columns in file
         if (count != SL.count()) {
-            ErrorString = "Rainfall file error: The nr of columns in the rainfall file does not equal the number on the second row.";
+            ErrorString = "Snowmelt file error: The nr of columns in the snowmelt file does not equal the number on the second row.";
             throw 1;
         }
 
@@ -98,14 +98,14 @@ void TWorld::GetSnowmeltStationData(QString name)
 
     // get station numbers from header, or fill in 1,2 ... n
     // needed for the ID maps, if no number assume values 1,2,3,4 etc
-    stationID.clear();
+    stationSID.clear();
     for (int i = 0; i < nrStations; i++) {
         SL = Recs[i + header].split(QRegularExpression("\\s+"));
         int tmp = SL.last().toInt(&ok, 10);
         if (ok)
-            stationID << tmp; // int found
+            stationSID << tmp; // int found
         else
-            stationID << i+1; //1,2,3...
+            stationSID << i+1; //1,2,3...
     }
 
     // count gauge areas in the ID.map
@@ -114,7 +114,7 @@ void TWorld::GetSnowmeltStationData(QString name)
     tmp.removeAll(-1);          // -1 in ID.map means no rain on that area.
     int nrmap = tmp.count();
     if (nrmap > nrStations) {
-        ErrorString = QString("Number of stations in rainfall file (%1) < nr of snowmelt zones in ID map (%2)").arg(nrStations).arg(nrmap);
+        ErrorString = QString("Number of stations in snowmelt file (%1) < nr of zones in SnowID map (%2)").arg(nrStations).arg(nrmap);
         throw 1;
     }
 
@@ -132,7 +132,8 @@ void TWorld::GetSnowmeltStationData(QString name)
         // initialize rainfall record structure
         rl.time = 0;
         rl.intensity.clear();
-        int r_ = r+nrStations+3;
+        rl.stationnr.clear();
+        int r_ = r+nrStations+header;
 
         // split snowmelt record row with whitespace
         QStringList SL = Recs[r_].split(QRegularExpression("\\s+"), Qt::SkipEmptyParts);
@@ -166,11 +167,11 @@ void TWorld::GetSnowmeltStationData(QString name)
     }
 
     nrSnowmeltseries = SnowmeltSeries.size();
-
     Recs.clear();
 
     // recalculate amount to intensity
     // amount is usually a tip (0.1mm) and the time the tip was registred
+    SwitchSnowDepth = false;
     if (SwitchSnowDepth) {
         for (int i = 1; i < SnowmeltSeries.size(); i++) {
             for (int j = 0; j < SnowmeltSeries[i].stationnr.size(); j++) {
@@ -186,7 +187,7 @@ void TWorld::GetSnowmeltStationData(QString name)
 //---------------------------------------------------------------------------
 void TWorld::GetSnowmeltMapfromStations(double currenttime)
 {
-    double tt = _dt/3600000.0 * PBiasCorrection; // intensity from mm/h to m/interval
+    double tt = _dt/3600000.0; // intensity from mm/h to m/interval
 
     bool same = false;
     int next = SwitchSnowInterval ? 1.0 : 0.0;
@@ -194,10 +195,7 @@ void TWorld::GetSnowmeltMapfromStations(double currenttime)
 
     // if time is outside records then use map with zeros
     if (currenttime < SnowmeltSeries[0].time || currenttime > SnowmeltSeries[nrSnowmeltseries-1].time) {
-        #pragma omp parallel for num_threads(userCores)
-        FOR_ROW_COL_MV_L {
-            Snowmelt->Drc = 0;
-        }}
+        Fill(*Snowmelt, 0.0);
         return;
     }
 
@@ -209,6 +207,9 @@ void TWorld::GetSnowmeltMapfromStations(double currenttime)
     else
         currentrow = std::distance(snowmelttime.begin(), it-1);
 
+    if (currentrow < 0)
+        currentrow = 0;
+
     if (currentrow == currentSnowmeltrow && currentrow > 0)
         same = true;
 
@@ -216,31 +217,29 @@ void TWorld::GetSnowmeltMapfromStations(double currenttime)
     if (!same) {
         // fill the snow map with values of the timeinterval,
         // next is used to get the end or the beginning of a timeinterval
-
         if (currentrow+next <= snowmelttime.size()) {
              // make a map with new value for each rainfall zone
             #pragma omp parallel for num_threads(userCores)
             FOR_ROW_COL_MV_L {
                 double value = -1;
-                for (int k = 0; k < stationID.size(); k++) {
-                    if (static_cast <int>(SnowmeltZone->Drc) == SnowmeltSeries[currentrow].stationnr.at(k))
+                for (int k = 0; k < stationSID.size(); k++) {
+                    qDebug() << SnowmeltSeries[currentrow].stationnr.at(k);
+                    if (static_cast <int>(SnowZone->Drc) == SnowmeltSeries[currentrow].stationnr.at(k))
                         value = SnowmeltSeries[currentrow + next].intensity[k]*tt;
                 }
                 if (value == -1) {
-                    ErrorString = QString("Snowmelt ID found in map that does not exist in snowmelt file %1.").arg(RainZone->Drc);
+                    ErrorString = QString("Snowmelt ID found in map that does not exist in snowmelt file %1.").arg(SnowZone->Drc);
                     DEBUG(ErrorString);
                     continue;
                     //throw 1;
                 }
-                Snowmelt->Drc = value * SnowCover->Drc; //snowmelt in m per timestep, multiplied by snow cover (0-1)
-                if (Snowmelt->Drc > 0)
-                    rainStarted = true;
-            }}
-    } else {
+               Snowmelt->Drc = value * SnowCover->Drc; //snowmelt in m per timestep, multiplied by snow cover (0-1)
+           }}
+        } else {
             Fill(*Snowmelt, 0.0);
         }
     } // !same
-
+qDebug() << "hier" << currentrow;
     currentSnowmeltrow = currentrow;
 }
  //---------------------------------------------------------

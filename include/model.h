@@ -426,9 +426,11 @@ public:
     // struct PIXEL_INFO  *pixel;
     // } SOIL_MODEL;
 
-  //  QVector <IDI_POINT> IDIpoints;
+
     QVector <IDI_POINT> IDIpointsRC;
     QList <int> stationID;
+    QList <int> stationETID;
+    QList <int> stationSID;
     QList <int> stationQID;
     QVector <double> IDIpointsV;
 

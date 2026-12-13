@@ -104,6 +104,7 @@ void lisemqt::ParseInputData()
     // aux vars
     bool setETmaps = false;
     bool setRainmaps = false;
+    bool setSnowmeltmaps = false;
 
     QLocale loc = QLocale::system(); // current locale
     //QString pnt = loc.decimalPoint();
@@ -165,15 +166,15 @@ void lisemqt::ParseInputData()
         if (p1.compare("Include ET")==0)                    checkET->setChecked(check);
         if (p1.compare("Use ET maps")==0)                   setETmaps = check;
         if (p1.compare("Daily ET")==0)                      checkDailyET->setChecked(check);
-        //if (p1.compare("Daily ET distribution")==0)         checkDailyETDistribution->setChecked(check);
         if (p1.compare("ET latitude")==0)                   E_latitude->setText(p);
-     //   if (p1.compare("ET start day")==0)                  E_dayoftheYear->setValue(iii);
         if (p1.compare("long timestep")==0)                 E_longtimestep->setText(p);
-       // if (p1.compare("ET Bias Correction")==0)            E_biasCorrectionET->setValue(valc);
         if (p1.compare("Rainfall ET threshold")==0)         E_rainfallETA_threshold->setValue(valc);
+     //   if (p1.compare("ET start day")==0)                  E_dayoftheYear->setValue(iii);
+        // if (p1.compare("ET Bias Correction")==0)            E_biasCorrectionET->setValue(valc);
 
         if (p1.compare("Include Snowmelt")==0)           checkSnowmelt->setChecked(check);
         if (p1.compare("Snow added Manning")==0)         E_SnowManning->setValue(valc);
+        if (p1.compare("Use Snowmelt maps")==0)          radioSnowmeltSatfile->setChecked(check);
 
        // INTERCEPTION
         if (p1.compare("Include Interception")==0)     checkInterception->setChecked(check);
@@ -464,6 +465,7 @@ void lisemqt::ParseInputData()
 
     on_checkRainfall_toggled(checkRainfall->isChecked());
     on_checkET_toggled(checkET->isChecked());
+    on_checkSnowmelt_toggled(checkSnowmelt->isChecked());
     on_checkInterception_toggled(checkInterception->isChecked());
     on_checkInfiltration_toggled(checkInfiltration->isChecked());
     on_checkIncludeChannel_toggled(checkIncludeChannel->isChecked());
@@ -579,7 +581,9 @@ void lisemqt::ParseInputData()
                 if (SnowmeltFileDir.isEmpty())
                     SnowmeltFileDir = CheckDir(p, false);
             }
-            if (p1.compare("Snowmelt file")==0) SnowmeltFileName = p;
+            if (p1.compare("Snowmelt file")==0) {
+                SnowmeltFileName = p;
+            }
         }
 
         if (radioSnowmeltSatfile->isChecked()) {
@@ -956,13 +960,18 @@ void lisemqt::updateModelData()
         if (p1.compare("Use ET maps")==0)                    namelist[j].value.setNum((int)radioETSatfile->isChecked());
         if (p1.compare("ET maplist name") ==0)               namelist[j].value = ETSatFileName;
         if (p1.compare("ET Map Directory") ==0)              namelist[j].value = ETSatFileDir;
-     //   if (p1.compare("ET Bias Correction")==0)             namelist[j].value = E_biasCorrectionET->text();
         if (p1.compare("ET latitude")==0)                    namelist[j].value = E_latitude->text();
-      //  if (p1.compare("ET start day")==0)                   namelist[j].value = E_dayoftheYear->text();
         if (p1.compare("long timestep")==0)                  namelist[j].value = E_longtimestep->text();
         if (p1.compare("Rainfall ET threshold")==0)          namelist[j].value = E_rainfallETA_threshold->text();
+        //   if (p1.compare("ET Bias Correction")==0)             namelist[j].value = E_biasCorrectionET->text();
+      //  if (p1.compare("ET start day")==0)                   namelist[j].value = E_dayoftheYear->text();
 
         if (p1.compare("Include Snowmelt")==0)               namelist[j].value.setNum((int)checkSnowmelt->isChecked());
+        if (p1.compare("Snowmelt file") ==0)                 namelist[j].value = SnowmeltFileName;
+        if (p1.compare("Snowmelt Directory") ==0)            namelist[j].value = SnowmeltFileDir;
+        if (p1.compare("Use Snowmelt maps")==0)              namelist[j].value.setNum((int)radioSnowmeltSatfile->isChecked());
+        if (p1.compare("Snowmelt maplist name") ==0)         namelist[j].value = SnowmeltSatFileName;
+        if (p1.compare("Snoemelt Map Directory") ==0)        namelist[j].value = SnowmeltSatFileDir;
         if (p1.compare("Snow added Manning")==0)             namelist[j].value = E_SnowManning->text();
 
         // interception

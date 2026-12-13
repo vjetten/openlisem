@@ -243,8 +243,8 @@ void TWorld::ParseRunfileData(void)
         if (p1.compare("Use ET maps")==0)              SwitchETSatellite = iii == 1;
         if (p1.compare("Daily ET")==0)                 SwitchDailyET = iii == 1;
         if (p1.compare("ET latitude")==0)              ETlatitude = valc;
-       // if (p1.compare("ET start day")==0)             ETstartday = p.valc;
         if (p1.compare("long timestep")==0)            longdt = valc;
+        // if (p1.compare("ET start day")==0)             ETstartday = p.valc;
 
         if (p1.compare("Include Snowmelt")==0)         SwitchSnowmelt = iii == 1;
         if (p1.compare("Use snowmelt maps")==0)        SwitchSnowmeltSatellite = iii == 1;
@@ -645,13 +645,6 @@ void TWorld::ParseRunfileData(void)
     if (SwitchWaveUser) {
         WaveinFileName = WaveinFileDir + WaveinFileName;
     }
-
-    // if(SwitchSnowmelt) {
-    //     if (SwitchSnowmeltSatellite)
-    //         snowmeltSatFileName = snowmeltSatFileDir+snowmeltSatFileName;
-    //     else
-    //         snowmeltFileName = snowmeltFileDir+snowmeltFileName;
-    // }
 
     totalLandunitFileName = QString("totlandunit.csv");
 

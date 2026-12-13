@@ -528,7 +528,7 @@ void lisemqt::on_toolButton_SnowmeltName_clicked()
 
     QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
 
-    QString sss = getFileorDir(SnowmeltFileDir,"Select ET stations file", filters, 2);
+    QString sss = getFileorDir(SnowmeltFileDir,"Select Snowmelt stations file", filters, 2);
 
     SnowmeltFileDir = QFileInfo(sss).absolutePath()+"/";
     SnowmeltFileName = QFileInfo(sss).fileName(); //baseName();
@@ -543,7 +543,7 @@ void lisemqt::on_toolButton_SnowmeltSatName_clicked()
         SnowmeltSatFileDir = currentDir;
     QStringList filters({"Text file (*.txt *.tbl *.tss)","Any files (*)"});
 
-    QString sss = getFileorDir(SnowmeltSatFileDir,"Select ET map list table", filters, 2);
+    QString sss = getFileorDir(SnowmeltSatFileDir,"Select Snowmelt map list table", filters, 2);
 
     SnowmeltSatFileDir = QFileInfo(sss).absolutePath()+"/";
     SnowmeltSatFileName = QFileInfo(sss).fileName(); //baseName();

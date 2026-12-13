@@ -275,7 +275,7 @@ void TWorld::DoModel()
                 //GetStationMeteoData(rainFileName, 0);
             }
         }
-qDebug() << "SwitchIncludeET" << SwitchIncludeET;
+
         if (SwitchIncludeET)
         {
             DEBUG("Get EvapoTranspiaration Data");
@@ -296,7 +296,6 @@ qDebug() << "SwitchIncludeET" << SwitchIncludeET;
                 GetSnowmeltStationData(snowmeltFileName);
                 //GetStationMeteoData(snowmeltFileName, 2);
             }
-
         }
 
         if (SwitchDischargeUser) {

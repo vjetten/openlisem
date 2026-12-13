@@ -440,14 +440,14 @@ void TWorld::InitMeteoInput(void)
 
     if (SwitchSnowmelt) {
         SnowCover = ReadMap(LDD,getvaluename("snowcover"));
+
       //  Snowmeltc = NewMap(0); // we assume snow melt is already on the surface so no need to correct for releif
         SnowmeltCum = NewMap(0);
         if (!SwitchSnowmeltSatellite){
-            SnowmeltZone = ReadMap(LDD,getvaluename("SNOWID"));
+            SnowZone = ReadMap(LDD,getvaluename("SnowID"));
         }
     } else {
         SnowCover = NewMap(0);
-        SnowN = NewMap(0);
     }
 
 }
