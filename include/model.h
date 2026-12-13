@@ -965,6 +965,7 @@ public:
     double getmaxRainfall();
     void IDInterpolation();
 
+    void GetRainfallMapfromStations1(double currenttime);
     void GetRainfallMapfromStations(double currenttime);
     void GetRainfallMapfromSat(double currenttime);
     void GetETSatMap(double currenttime);

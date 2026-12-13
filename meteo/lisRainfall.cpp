@@ -243,7 +243,7 @@ void TWorld::GetRainfallStationData(QString name)
             stationID << i+1;
     }
     std::sort(stationID.begin(), stationID.end());
-    qDebug  () << "stations" << stationID;
+    //qDebug  () << "stations" << stationID;
 
     nrSeries = Recs.size() - nrStations - header;
     // count rainfall records
@@ -290,7 +290,6 @@ void TWorld::GetRainfallStationData(QString name)
                 }
             }
         } else {
-
             for (int i = 0; i < stationID.count(); i++) {
                 SL = Recs[i+header].split(QRegularExpression("\\s+"));
                 if (SL.count() < header)
@@ -304,7 +303,6 @@ void TWorld::GetRainfallStationData(QString name)
                 IDIpointsRC << p;
             }
         }
-
     }  else {
         // count gauge areas in the ID.map
         QList <int> tmp;
@@ -339,7 +337,6 @@ void TWorld::GetRainfallStationData(QString name)
         if (r+1 < nrSeries) {
             QStringList SL1 = Recs[r_+1].split(QRegularExpression("\\s+"), Qt::SkipEmptyParts);
             double time1 = getTimefromString(SL1[0]);
-            qDebug() << time << time1 << SL[0] << SL1[0];
             if (time1 < time) {
                 ErrorString = QString("Time in rainfall is not increasing from row %1 to %2.").arg(r_).arg(r_+1);
                 throw 1;
@@ -379,17 +376,138 @@ void TWorld::GetRainfallStationData(QString name)
         }
     }
 
-    for (int i = 0; i < RainfallSeries.size(); i++) {
-        for (int j = 0; j < RainfallSeries[i].stationnr.size(); j++) {
-        qDebug() << RainfallSeries[i].time << RainfallSeries[i].intensity[j];
+    // for (int i = 0; i < RainfallSeries.size(); i++) {
+    //     for (int j = 0; j < RainfallSeries[i].stationnr.size(); j++) {
+    //     qDebug() << RainfallSeries[i].time << RainfallSeries[i].intensity[j];
+    // }
+    // }
+
+}
+
+void TWorld::GetRainfallMapfromStations(double currenttime)
+{
+    double tt = _dt/3600000.0 * PBiasCorrection; // intensity from mm/h to m/interval
+
+    bool samerain = false;
+    int next = 0;
+    if (SwitchRainInterval) next = 1;
+    // from time t to t+1 the rain is the rain of t
+
+    // if time is outside records then use map with zeros
+    if (currenttime < RainfallSeries[0].time || currenttime > RainfallSeries[nrRainfallseries-1].time)
+    {
+        //DEBUG("run time outside rainfall records");
+        #pragma omp parallel for num_threads(userCores)
+        FOR_ROW_COL_MV_L {
+            Rain->Drc = 0;
+            Rainc->Drc = 0;
+            RainNet->Drc = 0;
+        }}
+        return;
     }
-    }
+
+    // where are we in the series, robust search method
+    int currentrow;
+    auto it = std::lower_bound(raintime.begin(), raintime.end(), currenttime);
+    if (it == raintime.begin())
+        currentrow = 0;
+    else
+        currentrow = std::distance(raintime.begin(), it-1);
+
+    if (currentrow < 0)
+        currentrow = 0;
+
+    if (currentrow == currentRainfallrow && currentrow > 0)
+        samerain = true;
+        // no need to change interval if these two are the same
+
+   //qDebug() << currenttime << *it << currentrow << samerain << RainfallSeries[currentrow].intensity[0] << RainfallSeries[currentrow].time;
+
+    // get the next map from file
+    if (!samerain) {
+        // fill the rain map with values of the timeinterval,
+        // next is used to get the end or the beginning of a timeinterval
+
+        if (currentrow+next <= raintime.size()) {
+
+            if (SwitchIDinterpolation) {
+                bool found = false;
+                for (int j = 0; j < IDIpointsRC.size(); j++) {
+                    // select the right station nr
+                    for (int k = 0; k < IDIpointsRC.size(); k++) {
+                    //    qDebug() << j << k << IDIpointsRC.at(j).nr << RainfallSeries[currentrow].stationnr.at(k);
+                        if (IDIpointsRC.at(j).nr == RainfallSeries[currentrow + next].stationnr.at(k)) {
+                            IDI_POINT p;
+                            p.r = IDIpointsRC.at(j).c;
+                            p.c = IDIpointsRC.at(j).r;
+                            p.nr = IDIpointsRC.at(j).nr;
+                            p.V = RainfallSeries[currentrow].intensity[k]*tt;
+                            IDIpointsRC.replace(j,p);
+                            found = true;
+                        }
+                    }
+                }
+                if (!found) {
+                    ErrorString = "IDI value not found";
+                    throw 1;
+                }
+
+                IDInterpolation();
+            } else {
+                // make a map with new value for each rainfall zone
+                #pragma omp parallel for num_threads(userCores)
+                FOR_ROW_COL_MV_L {
+                    double value = -1;
+                    for (int k = 0; k < stationID.size(); k++) {
+                        if (static_cast <int>(RainZone->Drc) == RainfallSeries[currentrow].stationnr.at(k))
+                            value = RainfallSeries[currentrow + next].intensity[k]*tt;
+                    }
+                    if (value == -1) {
+                        ErrorString = QString("rainzone ID found in map that does not exist in rainfall file %1.").arg(RainZone->Drc);
+                        DEBUG(ErrorString);
+                        continue;
+                        //throw 1;
+                    }
+                    Rain->Drc = value; //rain in m per timestep
+                    if (Rain->Drc > 0)
+                        rainStarted = true;
+                }}
+            }
+        } else {
+            Fill(*Rain, 0.0);
+        }
+    } // !samerain
+
+    #pragma omp parallel for num_threads(userCores)
+    FOR_ROW_COL_MV_L {
+        Rainc->Drc = Rain->Drc * _dx/DX->Drc;
+        // correction for slope dx/DX, water spreads out over larger area
+        RainCumFlat->Drc += Rain->Drc;
+        // cumulative rainfall
+        RainCumInt->Drc += Rainc->Drc;
+        // cumulative rainfall corrected for slope, used in interception, in m
+        // can be reset to zero when ETa active and canopy dries out
+        if (Rain->Drc > 5.0/3600000*_dt) // > 5 mm/h =5/3600000 *_dt  m per timestep
+            RainCumCrust->Drc += Rainc->Drc;
+        // cumulative rainfall for crusting larger than 5 mm/h (Boiffin)
+
+        // cumulative rainfall corrected for slope, used in crusting, in m
+        RainNet->Drc = Rainc->Drc;
+        // net rainfall in case of interception
+    }}
+
+    currentRainfallrow = currentrow;
+
+    // find start time of rainfall, for flood peak and rain peak
+    if (rainStarted && RainstartTime == -1)
+        RainstartTime = time;
+
 
 }
 //---------------------------------------------------------------------------
 // find where we are in thne rainfall series (timestep), read the intensities
 // and return as map based on id.map or inv dist interpolation
-void TWorld::GetRainfallMapfromStations(double currenttime)
+void TWorld::GetRainfallMapfromStations1(double currenttime)
 {
     double tt = _dt/3600000.0 * PBiasCorrection; // intensity from mm/h to m/interval
 
@@ -456,19 +574,19 @@ void TWorld::GetRainfallMapfromStations(double currenttime)
                 IDInterpolation();
             } else {
                 // make a map with new value for each rainfall zone
+                // make a map with new value for each rainfall zone
                 #pragma omp parallel for num_threads(userCores)
                 FOR_ROW_COL_MV_L {
-                    double value = -1;
-                    int zone = static_cast <int>(RainZone->Drc);
+                    double value = -999;
                     for (int k = 0; k < stationID.size(); k++) {
-                        if (stationID[k] == zone)
-                            value = RainfallSeries[currentrow + next].intensity[zone]*tt;
+                        if (static_cast <int>(RainZone->Drc) == RainfallSeries[currentrow].stationnr.at(k))
+                            value = RainfallSeries[currentrow + next].intensity[k]*tt;
                     }
-                    if (value == -1) {
-                        ErrorString = QString("rainzone ID numer found in map that does not exist in rainfall file %1.").arg(RainZone->Drc);
+                    if (value == -999) {
+                        ErrorString = QString("rainzone ID found in map that does not exist in rainfall file %1.").arg(RainZone->Drc);
                         DEBUG(ErrorString);
-                        //continue;
-                        throw 1;
+                        continue;
+                        //throw 1;
                     }
                     Rain->Drc = value; //rain in m per timestep
                     if (Rain->Drc > 0)

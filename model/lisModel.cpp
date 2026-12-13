@@ -373,7 +373,9 @@ void TWorld::DoModel()
             if (SwitchReportMapsEnd)
                 savemaptodisk = false;
 
+            //##3 the step counter
             runstep++;
+            //###
 
             GetInputTimeseries(); // get rainfall, ET, snowmelt, discharge
 
@@ -387,12 +389,7 @@ void TWorld::DoModel()
 
             OverlandFlow(); // overland flow 1D (non threaded), 2Ddyn (threaded), if 2Ddyn then also SWOFsediment!
 
-            // if (SwitchIncludeChannel) {
-            //     ChannelRainandInfil();  // subtract infil, retention,  add rainfall
-            //     ChannelBaseflow();              // add stationary and GW baseflow if selected
-            // }
-
-            // these are all non-threaded
+            // these are all non-threaded!
             ChannelFlowandErosion();    // do ordered LDD solutions channel, tiles, drains, non threaded
 
             TileFlow();          // tile drain flow kin wave
@@ -530,7 +527,7 @@ void TWorld::GetInputTimeseries()
         if (SwitchRainfallSatellite)
             GetRainfallMapfromSat(time);         // get rainfall from maps
         else
-            GetRainfallMapfromStations(time);  // get rainfall from stations
+            GetRainfallMapfromStations1(time);  // get rainfall from stations
     }
 
     if (SwitchIncludeET) {
